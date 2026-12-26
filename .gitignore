@@ -1,0 +1,37 @@
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+/secrets/
+/local-config/
+/private-data/
+/project-records/
+/local/
+/logs/
+
+# Python and local tools
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.cache/
+
+# Generated or non-authoritative work
+/output/
+/build/
+/dist/
+*.gcode
+*.gcode.3mf
+
+# Editor and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Explicitly review even generic templates and test fixtures before committing.
