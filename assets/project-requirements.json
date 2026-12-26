@@ -1,0 +1,172 @@
+{
+  "schema_version": "0.3",
+  "project_name": "",
+  "revision": "v0.1",
+  "parent_revision": null,
+  "entry_path": "concept | physical_object | imported_geometry | configured_3mf",
+  "intervention": "create | prepare | repair | optimize | modify",
+  "purpose": "",
+  "risk_class": "A | B | C | unassessed",
+  "risk_and_failure_modes": [],
+  "source": {
+    "files": [],
+    "origin_url": null,
+    "creator": null,
+    "license": null,
+    "publication_permissions_verified": false
+  },
+  "equipment_snapshot": {
+    "printer": null,
+    "nozzle_mm": null,
+    "build_plate": null,
+    "slicer_version": null,
+    "accessories": [],
+    "source": null
+  },
+  "material": {
+    "selected_product": null,
+    "profile": null,
+    "inventory_verified_at": null,
+    "estimated_total_g": null,
+    "reserve_g": null
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "feature": "",
+      "value": null,
+      "unit": "mm",
+      "datum_or_reference": "",
+      "authority": "confirmed | design_decision | assumption | blocking_unknown",
+      "evidence": "",
+      "severity": "critical | important | preference",
+      "acceptance_criterion": "",
+      "verification_method": "measurement | CAD | mesh_section | slicer | visual | physical",
+      "verification_status": "pending | pass | fail | review | not_applicable",
+      "observed": null,
+      "measurement_precision_or_uncertainty": null,
+      "source_artifact_ref": null,
+      "verification_evidence_refs": []
+    }
+  ],
+  "allowed_revision_changes": [],
+  "protected_features": [],
+  "fit_prototype": {
+    "needed": null,
+    "reason": "",
+    "matching_conditions": [],
+    "variants": [],
+    "acceptance_criteria": [],
+    "actual_results": [],
+    "coupon_artifact_ref": null,
+    "actual_print_configuration_ref": null,
+    "actual_material_lot_condition": null,
+    "actual_orientation": null,
+    "test_result_evidence_refs": []
+  },
+  "print_settings": {
+    "base_presets": {},
+    "justified_overrides": {},
+    "orientation_rationale": "",
+    "supports_rationale": ""
+  },
+  "validation": {
+    "geometry": "pending",
+    "feature_dimensions": "pending",
+    "slicer": "pending",
+    "visual": "pending",
+    "physical": "pending",
+    "limitations": []
+  },
+  "publication": {
+    "requested": false,
+    "physical_validation_confirmed": false,
+    "ready": false,
+    "decision": "undecided | private | deferred | prepare_public",
+    "decision_evidence": null,
+    "status_gates": {
+      "digital_qa": "pending",
+      "final_physical": "pending",
+      "publication_preparation": "pending",
+      "user_published": "pending",
+      "visitor_review": "pending",
+      "long_term": "pending"
+    },
+    "public_file_sha256": null,
+    "metadata_equivalence_evidence_ref": null,
+    "model_url": null,
+    "model_id": null,
+    "profile_ids": [],
+    "license_text_evidence": null,
+    "exclusive_enrollment_status": null,
+    "rewards_eligibility": null,
+    "bom_evidence_ref": null,
+    "visitor_qa_ref": null,
+    "download_status": {
+      "offered": null,
+      "retrieved": null,
+      "hash_compared": null,
+      "resliced": null
+    },
+    "app_cover_review": null,
+    "web_cover_review": null,
+    "remaining_checks": []
+  },
+  "project_id": null,
+  "record_updated_at": null,
+  "record_status": "active",
+  "geometry_revision": null,
+  "configuration_revision": null,
+  "checkpoint_history": [],
+  "artifacts": [],
+  "artifact_fields": {
+    "role": "original | editable_source | baseline | coupon | candidate | final | qa | photo",
+    "name": null,
+    "library_file_id": null,
+    "version": null,
+    "sha256": null,
+    "geometry_revision": null,
+    "configuration_revision": null,
+    "provenance": null
+  },
+  "protected_feature_fields": {
+    "requirement_id": null,
+    "frame_and_units": null,
+    "reference_artifact": null,
+    "datum_or_faces": null,
+    "region_or_probe": null,
+    "acceptance": null,
+    "verification_evidence": []
+  },
+  "installation_validation": {
+    "hardware": [],
+    "interfaces": [],
+    "acceptance_criteria": [],
+    "actual_evidence": [],
+    "status": "pending"
+  },
+  "release": {
+    "mode": "new | revision | byte_identical_copy",
+    "baseline_sha256": null,
+    "deliverable_sha256": null,
+    "slicer_qa_ref": null,
+    "physical_evidence_refs": [],
+    "status": "draft"
+  },
+  "skill_feedback": [],
+  "slicer_runtime_evidence": {
+    "version": null,
+    "origin": null,
+    "publisher_checksum_or_provenance": null,
+    "runtime_path_when_used": null,
+    "profile_root_when_used": null,
+    "command": null,
+    "cli_exit_code": null,
+    "input_sha256_before_slice": null,
+    "expected_plate_ids": [],
+    "independent_expected_settings_ref": null,
+    "result_ref": null,
+    "operational_log_ref": null,
+    "desktop_review_status": "pending"
+  }
+}

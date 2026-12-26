@@ -1,0 +1,87 @@
+{
+  "revision": null,
+  "title": null,
+  "upload_type": null,
+  "source_url": null,
+  "license": null,
+  "attestations": {
+    "user_ready_to_share": false,
+    "current_platform_rules_reviewed": false,
+    "rights_verified": false,
+    "license_user_approved": false,
+    "listing_user_approved": false,
+    "final_model_physically_validated": false,
+    "photo_content_reviewed": false,
+    "private_data_reviewed": false,
+    "distinct_angles_and_final_revision_manually_reviewed": false,
+    "photo_upload_constraints_checked": false,
+    "public_metadata_scan_reviewed": false,
+    "uploader_preview_reviewed": false
+  },
+  "model_photos": [],
+  "photo_entry_fields": {
+    "file": null,
+    "sha256": null,
+    "role": "cover or gallery",
+    "original_capture_id": null,
+    "human_confirmed_real_matching_print": false,
+    "image_qa_reviewed": false
+  },
+  "profiles": [],
+  "profile_entry_fields": {
+    "file": null,
+    "sha256": null,
+    "physical_tested_file_sha256": null,
+    "approved_equivalence_record_for_this_hash": null,
+    "attestations": {
+      "final_profile_physically_validated": false,
+      "exact_profile_resliced": false,
+      "desktop_visual_reviewed": false,
+      "warnings_reviewed": false,
+      "profile_photo_content_reviewed": false,
+      "print_affecting_settings_verified": false
+    },
+    "photos": [],
+    "equivalence_evidence": {
+      "original_tested_hash": null,
+      "public_hash": null,
+      "record_ref": null,
+      "geometry_and_print_settings_verified": false,
+      "only_authorized_metadata_changes_reviewed": false
+    },
+    "privacy_scan_evidence_ref": null,
+    "privacy_findings_manually_resolved": false
+  },
+  "schema_version": "0.3",
+  "publication_decision": "undecided",
+  "platform_evidence_ref": null,
+  "app_cover": null,
+  "app_cover_not_provided_reason": null,
+  "bom": {
+    "status": "undecided | not_applicable | omitted_by_choice | prepared",
+    "hardware_confirmed": false,
+    "default_selection_reviewed": false,
+    "evidence_ref": null,
+    "entries": [],
+    "entry_fields": {
+      "component": null,
+      "kind": "printed | reused | required_purchase | optional_purchase",
+      "required_quantity": null,
+      "selected_purchase_quantity": null,
+      "alternative_group": null,
+      "sku": null,
+      "consumed_g": null,
+      "package_g": null,
+      "notes": null
+    }
+  },
+  "exclusive": {
+    "decision": "undecided | not_requested | requested",
+    "user_approved": false,
+    "current_terms_and_eligibility_reviewed": false,
+    "license_permissions_reviewed": false,
+    "evidence_ref": null,
+    "actual_enrollment_status": null,
+    "reward_eligibility_status": null
+  }
+}

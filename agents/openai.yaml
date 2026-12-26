@@ -1,0 +1,14 @@
+interface:
+  display_name: 3D Printing
+  short_description: Design, repair, validate and prepare models for printing
+  default_prompt: Use $3d-printing to develop or prepare a printable model, verify
+    the deliverables, and recommend the next physical test if needed.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

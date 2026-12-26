@@ -1,0 +1,15 @@
+# MakerWorld public listing review — [project/revision]
+- URL / model ID / profile ID:
+- Date / evidence / visitor access (independent logged-out, user screenshot, unavailable):
+- Approved local public file SHA256:
+- Current publication status (private, prepared, uploaded, published, public view verified, platform review status unknown):
+- Actual license text/permissions and user approval; exclusive enrollment/rewards status separately:
+- Title, category, tags, description/formatting, compatibility, AI disclosure and credits:
+- Web cover/gallery and matching actual profile photos:
+- App cover rendering (verified/not checked):
+- Profile title and settings; actual tested vs platform-compatible printers:
+- BOM actual quantities/default selections; alternatives/reused hardware:
+- Download offered / actually downloaded / SHA compared / independently re-sliced (separate):
+- Outstanding corrections and recheck evidence:
+- Long-term physical use/other configs and limitations:
+- Record link and concise handoff to skill development if relevant:
