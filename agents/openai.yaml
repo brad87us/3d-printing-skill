@@ -1,8 +1,8 @@
 interface:
   display_name: 3D Printing
-  short_description: Design, repair, validate and prepare models for printing
-  default_prompt: Use $3d-printing to develop or prepare a printable model, verify
-    the deliverables, and recommend the next physical test if needed.
+  short_description: Design, validate, print and maintain published models
+  default_prompt: Use $3d-printing to develop, prepare or maintain a printable model,
+    verify the deliverables and recommend the next validation step.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

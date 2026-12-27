@@ -1,0 +1,42 @@
+{
+  "schema_version": "0.4",
+  "last_updated": null,
+  "models": [],
+  "model_entry_fields": {
+    "platform": null,
+    "model_id": null,
+    "listing_url": null,
+    "title": null,
+    "publication_date": null,
+    "license": null,
+    "upstream": [],
+    "profile_ids": [],
+    "project_record_ref": null,
+    "development_source_ref": null,
+    "validated_release_ref": null,
+    "production_artifacts": [],
+    "production_artifact_fields": {
+      "profile_id": null,
+      "artifact_type": null,
+      "archive_ref": null,
+      "sha256": null,
+      "retrieved_at": null,
+      "source_url": null,
+      "verification_status": null
+    },
+    "publication_state": null,
+    "latest_release_date": null,
+    "latest_audit_date": null,
+    "last_public_qa_ref": null,
+    "unresolved_issues": [],
+    "metrics_observations": [],
+    "metrics_observation_fields": {
+      "observed_at": null,
+      "view_account_filter": null,
+      "source_evidence_ref": null,
+      "counters": {},
+      "limitations": []
+    },
+    "next_review_date": null
+  }
+}

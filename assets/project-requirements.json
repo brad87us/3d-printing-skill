@@ -3,7 +3,7 @@
   "project_name": "",
   "revision": "v0.1",
   "parent_revision": null,
-  "entry_path": "concept | physical_object | imported_geometry | configured_3mf",
+  "entry_path": "concept | physical_object | imported_geometry | configured_3mf | published_model",
   "intervention": "create | prepare | repair | optimize | modify",
   "purpose": "",
   "risk_class": "A | B | C | unassessed",

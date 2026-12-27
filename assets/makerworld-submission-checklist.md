@@ -1,5 +1,5 @@
 # MakerWorld submission and photo QA checklist — skill development
-2026-12-26. Use this checklist only once final model is physically tested and user indicates readiness to share. Provide advance photo capture instructions when the user is about to print a publication candidate; do not draft a public listing prematurely. Use references/publication.md and references/makerworld-upload.md.
+2026-12-26. Use this checklist once a new/changed final model is physically tested and user indicates readiness to share. For an existing listing-only revision, use assets/published-model-audit.md and assets/maintenance-manifest.json; check current publication/media gates but do not fabricate new physical or slicer evidence. Provide advance photo capture instructions when the user is about to print a publication candidate; do not draft a public listing prematurely. Use references/publication.md and references/makerworld-upload.md.
 
 ## 1 — Eligibility and evidence
 - [ ] User intends publication and is ready to prepare the listing.
@@ -25,7 +25,7 @@ Use ordinary phone/camera, clean neutral background, soft daylight or diffuse li
 
 ## 3 — Image QA on uploaded originals (before publication)
 The user confirms photo origin, exact revision, print profile and actual appearance; visual inspection and file metadata cannot independently authenticate a physical print.
-- [ ] Each photo is linked to actual print/revision/profile and is a distinct capture/angle. No fabricated or generated photo, no AI illustration counted; user confirms genuine provenance.
+- [ ] Each photo is linked to actual print/revision/profile and is a distinct capture/angle. No fabricated or generated photo, no AI illustration counted; user confirms genuine provenance. Third-party/community images require documented permission, applicable rights and platform acceptance; public visibility alone is not permission.
 - [ ] Compare photos with final exported 3MF mesh preview, model assembly, confirmed dimensions and stated color/material. Flag omissions, changed/reversed features, incomplete set or mismatch; ask for clarification or new photos rather than guess.
 - [ ] Whole part and relevant geometry visible, sharp, sufficient resolution, useful contrast and neutral color; assess shadows/glare, distracting background, scale/context and obstructed features.
 - [ ] Choose best cover; inspect likely thumbnail crop and current form crop, keep object wholly visible with margins. Other images arranged logically and not duplicates.
@@ -48,7 +48,7 @@ The user confirms photo origin, exact revision, print profile and actual appeara
 - [ ] Real cover, three distinct supplementary real angles, matching profile photos, optional illustrations.
 - [ ] Compatibility dimensions, hardware/BOM, installation/assembly/use and limitations when applicable. Confirm exact hardware and reuse; no inferred washer. Record consumed grams separately from retail package size and default selected quantity. Verify mutually exclusive alternatives or choose one SKU; avoid duplicate purchases.
 - [ ] Explicit license and optional exclusivity/rewards decision (current terms and eligibility verified; do not infer program acceptance).
-- [ ] Review editor paste formatting/spacing, both cover crops, default profile thumbnails and actual BOM preview.
+- [ ] Review editor paste formatting/spacing, including visible paragraph gaps, both cover crops, default profile thumbnails and actual BOM preview; verify full rendered prose and actual live BOM after review.
 - [ ] Optional raw STL/STEP/source only if useful and authorized for redistribution; always retain editable source privately when possible.
 - [ ] Revision, public filename conventions, changelog, exact hashes and linkage to print evidence; private files excluded.
 - [ ] User reviews package and approves license, title, description, images, files; no posting unless explicitly requested.

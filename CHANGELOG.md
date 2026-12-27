@@ -2,7 +2,12 @@
 
 ## Unreleased
 
-No source changes since the imported baseline. Planned 0.4 development will be documented only when approved and implemented.
+0.4 beta candidate (development only, not released or installed):
+
+- Added published-model intake, evidence-tiered community feedback, production archive status per profile, and proportional revision routing.
+- Added generic publishing profile and portfolio registry, maintenance audit, listing-only manifest and offline preflight; retained original technical release schema and gates.
+- Strengthened legacy gallery/permission, rendered description spacing, review-to-live QA, BOM monetization and monitoring guidance.
+- Added synthetic maintenance regression tests and documented offline validation and outstanding real-project work in `docs/V0.4-DEVELOPMENT.md`.
 
 ## 0.3 (beta) — imported baseline (2026-12-26)
 
