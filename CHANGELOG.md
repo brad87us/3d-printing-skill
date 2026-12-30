@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased — v0.4.0-beta.2
+## Unreleased — v0.4.0-beta.3
+
+- Consolidate intended public distribution and development to the original repository; redirect advisory version index and links.
+- Provide public onboarding, MIT license and contribution guidance; omit the unverified legacy icon from new packages.
+- Existing beta.1 and beta.2 tags and binaries remain private pending historical rights review. No index is live.
+
+## v0.4.0-beta.2 — private prerelease (2026-12-30)
 
 - Add optional, privacy-preserving version awareness, explicit beta/stable selection, and a strict offline release-index comparator. No automatic downloads, installations, telemetry or background schedule.
 - Introduce a release-index publication procedure, public onboarding and regression coverage.

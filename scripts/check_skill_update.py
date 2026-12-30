@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-REPO = "https://github.com/brad87us/3d-printing-skill-community"
+REPO = "https://github.com/brad87us/3d-printing-skill"
 MAX_BYTES = 8192
 VERSION = re.compile(r"v(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})(?:-beta\.([1-9][0-9]{0,5}))?")
 SHA256 = re.compile(r"[a-f0-9]{64}")
@@ -72,7 +72,7 @@ def compare(raw, installed, channel=None, dismissed=None):
             return {**result, "status": "DISMISSED"}
         return {**result, "status": "UPDATE_AVAILABLE",
                 "release_url": f"{REPO}/releases/tag/{newest}",
-                "download_url": f"{REPO}/releases/download/{newest}/3d-printing-{newest}-community.zip",
+                "download_url": f"{REPO}/releases/download/{newest}/3d-printing-{newest}.zip",
                 "sha256": chosen["sha256"]}
     except (ValueError, TypeError, UnicodeError, RecursionError):
         return {"status": "UNKNOWN", "reason": "invalid or unsupported release data/version"}

@@ -53,8 +53,14 @@ class UpdateTests(unittest.TestCase):
 
     def test_links_are_constructed(self):
         output = self.compare("v0.4.0-beta.1", beta="v0.4.0-beta.2")
-        self.assertEqual(output["download_url"], check.REPO + "/releases/download/v0.4.0-beta.2/3d-printing-v0.4.0-beta.2-community.zip")
+        self.assertEqual(output["download_url"], "https://github.com/brad87us/3d-printing-skill/releases/download/v0.4.0-beta.2/3d-printing-v0.4.0-beta.2.zip")
+        self.assertEqual(output["release_url"], "https://github.com/brad87us/3d-printing-skill/releases/tag/v0.4.0-beta.2")
         self.assertEqual(output["sha256"], "a" * 64)
+
+    def test_owner_beta2_upgrade_from_corrected_index(self):
+        output = self.compare("v0.4.0-beta.2", beta="v0.4.0-beta.3")
+        self.assertEqual(output["status"], "UPDATE_AVAILABLE")
+        self.assertEqual(output["download_url"], "https://github.com/brad87us/3d-printing-skill/releases/download/v0.4.0-beta.3/3d-printing-v0.4.0-beta.3.zip")
 
     def test_bad_inputs(self):
         base = json.loads(manifest(beta="v0.4.0-beta.2"))
@@ -78,11 +84,11 @@ class UpdateTests(unittest.TestCase):
                 p = subprocess.run([sys.executable,str(script),str(missing),*extra],capture_output=True,text=True)
                 self.assertEqual(p.returncode, code)
                 self.assertEqual(json.loads(p.stdout)["status"],expected)
-            missing.write_bytes(manifest(beta="v0.4.0-beta.3"))
+            missing.write_bytes(manifest(beta="v0.4.0-beta.4"))
             p = subprocess.run([sys.executable,str(script),str(missing)],capture_output=True,text=True)
             self.assertEqual(p.returncode,0)
             self.assertEqual(json.loads(p.stdout)["status"],"UPDATE_AVAILABLE")
-            self.assertEqual(json.loads(p.stdout)["installed"],"v0.4.0-beta.2")
+            self.assertEqual(json.loads(p.stdout)["installed"],"v0.4.0-beta.3")
 
 if __name__ == "__main__":
     unittest.main()

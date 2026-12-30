@@ -1,38 +1,66 @@
-# 3D Printing skill
+# 3D Printing Skill for ChatGPT
 
-A private, in-development ChatGPT/Codex skill for functional FDM design, CAD and mesh preparation, fit calibration, slicer workflows, validation, and MakerWorld-ready release preparation.
+**v0.4.0-beta.3 — public testing preview candidate.** Download only once the versioned release asset is available. An independent, open-source workflow
+for designing, modifying, preparing and validating FDM-printable models, focused
+on Bambu Lab printers, Bambu Studio and MakerWorld. Not affiliated with or
+endorsed by Bambu Lab, MakerWorld or OpenAI.
 
-**Development candidate:** v0.4.0-beta.2 adds optional release awareness to the verified private v0.4.0-beta.1 release. The installed version was independently verified as beta.1 on December 30, 2026; candidate changes do not update it. Historical 0.3 import and 0.4 development evidence remain in [candidate scope and validation](docs/V0.4-DEVELOPMENT.md). This repository is not a public distribution or automatic installer.
+## What it can help with
 
-## Layout
+- Start from an idea, measured physical object, existing STL/3MF/CAD or generated mesh.
+- Identify missing critical measurements, make targeted fit prototypes, and preserve editable source.
+- Choose material, orientation, print settings and plate layout for your actual printer.
+- Audit geometry and revisions, and generate native Bambu Studio projects when compatible tools exist.
+- Prepare MakerWorld listings and review existing models when authorized.
 
-- `SKILL.md`: skill instructions and decision authority.
-- `agents/`: agent integration metadata and references to assets.
-- `assets/`: generic templates, checklists, and icon.
-- `references/`: engineering, calibration, Bambu Studio, and publication guidance.
-- `scripts/`: local validation and engineering prototypes.
-- `docs/`: baseline and validation records, separate from the installed skill bundle.
-- `tests/`: synthetic offline regression tests (repository-only; do not install in skill payload).
+## Install and use
 
-The skill supports ChatGPT/Codex environments that can load skills with their relative files intact. For development, retain the layout above. Installation/update is a separate authorized action using the supported skill workflow; GitHub changes do not automatically update installed copies. Do not include repository-only governance files or private project records in a future distributable skill package without a packaging review.
+1. On the [Releases page](https://github.com/brad87us/3d-printing-skill/releases) download the explicit **3d-printing-v0.4.0-beta.3.zip**
+   asset, not GitHub's automatic Source code archive.
+2. Inspect the skill and its optional scripts. In an eligible ChatGPT account,
+   open Plugins > Skills > Add > Upload from your computer. Select the ZIP and
+   review the prompts. See [official Skills guidance](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
+   Availability and workspace settings may vary.
+3. Start a project or chat, ask for help with your normal 3D printing workflow,
+   and mention the 3D Printing skill if needed. It should adapt to your confirmed
+   printer, nozzle, plates, materials and preferences.
 
-## Dependencies and limitations
+No GitHub account, Meshy subscription, or local CAD/slicer installation is required
+to use the basic guidance. Some file-generation and verification features depend
+on available tools; missing tools should result in explicit fallback guidance, not
+a claim of verification. Check the actual 3MF, settings, plate and preview in your
+slicer before printing. Use appropriate physical testing for fit and function.
 
-Python dependencies used by the scripts include NumPy, SciPy, Matplotlib, Pillow, and CadQuery. Optional CAD/slicer capabilities depend on a suitable verified runtime (for example OpenSCAD or Bambu Studio). See [validation notes](docs/VALIDATION.md) for the observed environment, smoke checks, and limitations. No universal printer compatibility, strength rating, or physical-print guarantee is implied.
+## Updates
 
-## Development
+The skill can optionally check the public release index on substantive use,
+then approximately weekly when authorized private state is available (otherwise
+at most once per new chat/project). Beta installations watch beta and stable
+releases, stable installations watch stable releases only. You can opt out,
+select a channel or dismiss a release. Offline or inaccessible index: the skill
+continues working normally. No background checks, telemetry, automatic download
+or installation. To install an update, review the new release ZIP and use the
+supported ChatGPT installation/update prompts. Preserve private project records
+and preferences; do not delete the old skill until the replacement is verified.
 
-Read [AGENTS.md](AGENTS.md), the [baseline record](docs/BASELINE.md), and [changelog](CHANGELOG.md). Work on focused branches, use synthetic test data where practical, and request separate authorization before updating an installed skill or publishing any model, package, or repository.
+For optional GitHub release notifications, sign in and choose Watch > Custom >
+Releases from the public repository. You do not need an account to download.
 
-Do not commit personal equipment data, project records, credentials, third-party geometry or restricted MakerWorld artifacts. All data templates here are generic.
+## Feedback
 
-## License and publication
+Use it naturally. If something works well, fails or could be improved, open an
+issue on this repository. Printer/slicer and skill version are useful if known.
+Do not post private data, restricted models or credentials. No formal test report
+is required.
 
-Private authoritative development repository. MIT was selected for a separately reviewed community distribution; this repository and its history remain private. Public release, including any beta package, requires explicit owner authorization, privacy and rights review, selected license, documentation, and tests. Vendor tool and platform references do not grant rights to redistribute their software or assets.
+## Beta limitations
 
-## Consolidated candidate
-The proposed v0.4.0-beta.1 changes extend component provenance, scoped configuration review, optional private inventory/preferences and published-profile QA. The native archive comparator is a bounded serialized-delta reporter, not a general semantic equivalence checker or replacement for native slicing. See docs/V0.4-DEVELOPMENT.md and docs/VALIDATION.md for dated scope and limitations. Repository tests/docs are excluded from the skill payload.
+Offline regression tests cover synthetic cases; the workflow has been used on
+real projects on an X1C, but cross-printer native slice/round-trip, physical
+performance and external ChatGPT installation are not independently verified for
+all environments. No guarantee of printability, fit, strength or compatibility.
+Review all consequential decisions and avoid relying on unqualified FDM parts
+for safety-critical applications.
 
-## Skill update awareness (candidate)
-
-The workflow optionally reads a small public release index (not yet live) and uses an offline, standard-library comparator. It does not download or install updates. See [update guidance](references/skill-updates.md) and [release procedure](docs/UPDATE-AWARENESS.md).
+The MIT license for this reviewed revision applies to this software, not to third-party tools, model files,
+user-generated content or trademarks. See LICENSE.

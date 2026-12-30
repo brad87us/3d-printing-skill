@@ -38,3 +38,7 @@ Two independent offline forward workflow trials (maintenance with inaccessible p
 ## Update-awareness candidate validation — 2026-12-30
 
 Verified 48/48 private main source blobs against tree 5ae3e9ae4b0164f75b1d8835a1ab92ec83a713e6 and current installed beta.1 payload (37/37 exact bytes). All original 51 tests plus 14 update-awareness tests passed, 65/65 total; skill structure validator passed. Cases include numeric ordering, stable/beta selection and opt-out, no downgrade, dismissal, malformed/injected/oversized JSON, fixed download URLs and CLI missing-file/disabled/local-fixture paths. The helper has no networking or write path. The seven-day cadence, user-facing notice and retrieval are agent guidance, not a deterministic background scheduler. Public endpoint not live or tested; no external-account install or real printer tests performed for this change.
+
+## Single-repository beta.3 candidate — 2026-12-30
+
+52/52 local base source paths matched the verified original main tree 671272386ff9146513b930a4b88db92b5bef091b by Git blob SHA and size. Existing owner installation matched all 39 beta.2 release members. 66/66 offline tests passed, including exact canonical repository URL and beta.2 upgrade comparison. Python AST/JSON/YAML/frontmatter checks passed; old icon and metadata references omitted from new source. No public endpoint, installer update, native slicer or physical test performed. Historical icon rights remain unresolved; prior releases and history must not be exposed pending disposition.
