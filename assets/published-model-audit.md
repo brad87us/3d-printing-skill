@@ -34,3 +34,6 @@
 - Counters baseline/day zero/optional 30/90 day, same definitions/view and dated evidence:
 - Remaining actionable feedback; caveats (own downloads, changed filters, no causal inference):
 - Skill feedback (generalizable only):
+
+- Before/after per-profile version, review dates/known version attribution, filter and observation date; preserve legitimate feedback and known-good profile unless authorized otherwise.
+- Distinct tested/native upload/retrieved artifact hashes, scoped structural comparison, unresolved settings or unknown members; per-profile physical/photo evidence and actual filter visibility.

@@ -15,3 +15,7 @@
 - Outstanding corrections and recheck evidence:
 - Long-term physical use/other configs and limitations:
 - Record link and concise handoff to skill development if relevant:
+
+- Profile version/review dates and prior rating provenance; retained IDs/known-good profiles, any separately approved retirement:
+- Per-printer filter and view/date, observed count, actual profile IDs, title/scope, status; delayed/unknown distinguished from absent:
+- Tested/native-saved/uploaded/retrieved file identities separately; raw hash vs scoped print-relevant comparison; unknown deltas, native/physical limitations:

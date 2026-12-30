@@ -29,3 +29,6 @@ Do not commit personal equipment data, project records, credentials, third-party
 ## License and publication
 
 Private development repository. No distribution license has been selected. Public release, including any beta package, requires explicit owner authorization, privacy and rights review, selected license, documentation, and tests. Vendor tool and platform references do not grant rights to redistribute their software or assets.
+
+## Consolidated candidate
+The proposed v0.4.0-beta.1 changes extend component provenance, scoped configuration review, optional private inventory/preferences and published-profile QA. The native archive comparator is a bounded serialized-delta reporter, not a general semantic equivalence checker or replacement for native slicing. See docs/V0.4-DEVELOPMENT.md and docs/VALIDATION.md for dated scope and limitations. Repository tests/docs are excluded from the skill payload.

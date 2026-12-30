@@ -1,6 +1,15 @@
 # Changelog
 
-## Unreleased
+## Unreleased — v0.4.0-beta.1 development candidate
+
+Consolidated local candidate; not approved as a release or installed.
+- Added typed source provenance, component acceptance and optional private version-control references.
+- Added scoped per-instance serialized support/bed observations and conservative native 3MF archive comparison.
+- Added functional subset/plate grouping guidance, profile version/review attribution and filter-aware QA.
+- Added generic hardware inventory and tool/budget/refusal preferences, and complete listing replacement guidance.
+- Retained strict per-profile physical/photo gates and existing maintenance checks; added synthetic regression cases.
+
+## Earlier v0.4 candidate (historical)
 
 0.4 beta candidate (development only, not released or installed):
 

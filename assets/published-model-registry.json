@@ -22,7 +22,9 @@
       "sha256": null,
       "retrieved_at": null,
       "source_url": null,
-      "verification_status": null
+      "verification_status": null,
+      "artifact_stage": "tested | native_saved | uploaded | retrieved",
+      "comparison_report_ref": null
     },
     "publication_state": null,
     "latest_release_date": null,
@@ -37,6 +39,18 @@
       "counters": {},
       "limitations": []
     },
-    "next_review_date": null
+    "next_review_date": null,
+    "profile_history": [],
+    "profile_history_fields": {
+      "profile_id": null,
+      "revision": null,
+      "scope": null,
+      "supersedes_ref": null,
+      "physical_evidence_ref": null,
+      "review_date_and_version_evidence": null,
+      "observed_filter_and_date": null,
+      "live_state": null,
+      "limitations": []
+    }
   }
 }
