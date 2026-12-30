@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1",
+  "scope": "complete | partial | unknown",
+  "verified_at": null,
+  "items": [],
+  "item_fields": {
+    "category": null,
+    "name": null,
+    "manufacturer_or_grade": null,
+    "nominal_dimensions_mm": null,
+    "measured_dimensions_mm": null,
+    "quantity": null,
+    "quantity_unit": null,
+    "availability_status": "unknown | available | depleted",
+    "source_ref": null,
+    "verified_at": null,
+    "notes": null
+  }
+}

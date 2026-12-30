@@ -3,7 +3,7 @@
   "project_name": "",
   "revision": "v0.1",
   "parent_revision": null,
-  "entry_path": "concept | physical_object | imported_geometry | configured_3mf",
+  "entry_path": "concept | physical_object | imported_geometry | configured_3mf | published_model",
   "intervention": "create | prepare | repair | optimize | modify",
   "purpose": "",
   "risk_class": "A | B | C | unassessed",
@@ -68,7 +68,8 @@
     "base_presets": {},
     "justified_overrides": {},
     "orientation_rationale": "",
-    "supports_rationale": ""
+    "supports_rationale": "",
+    "instance_scope_review_refs": []
   },
   "validation": {
     "geometry": "pending",
@@ -76,7 +77,8 @@
     "slicer": "pending",
     "visual": "pending",
     "physical": "pending",
-    "limitations": []
+    "limitations": [],
+    "integrated_physical_evidence_refs": []
   },
   "publication": {
     "requested": false,
@@ -127,7 +129,11 @@
     "sha256": null,
     "geometry_revision": null,
     "configuration_revision": null,
-    "provenance": null
+    "provenance": null,
+    "source_fidelity": "original | stale | derived | unknown",
+    "acquisition": "local | owner_supplied | retrieved | derived | unknown",
+    "relationship_to_validated_ref": null,
+    "supersedes_ref": null
   },
   "protected_feature_fields": {
     "requirement_id": null,
@@ -151,7 +157,14 @@
     "deliverable_sha256": null,
     "slicer_qa_ref": null,
     "physical_evidence_refs": [],
-    "status": "draft"
+    "status": "draft",
+    "artifact_stage_refs": {
+      "tested": null,
+      "native_saved": null,
+      "uploaded": null,
+      "retrieved": null,
+      "comparison_report": null
+    }
   },
   "skill_feedback": [],
   "slicer_runtime_evidence": {
@@ -168,5 +181,26 @@
     "result_ref": null,
     "operational_log_ref": null,
     "desktop_review_status": "pending"
+  },
+  "components": [],
+  "component_entry_fields": {
+    "component_id": null,
+    "baseline_artifact_ref": null,
+    "protected_interface_refs": [],
+    "allowed_changes": [],
+    "status": "pending | accepted | failed | superseded",
+    "acceptance_evidence_refs": [],
+    "configuration_ref": null,
+    "observed_at": null,
+    "supersedes_ref": null,
+    "limitations": []
+  },
+  "version_control": {
+    "repository_ref": null,
+    "branch": null,
+    "development_commit": null,
+    "approved_release_ref": null,
+    "physical_evidence_ref": null,
+    "public_profile_ref": null
   }
 }

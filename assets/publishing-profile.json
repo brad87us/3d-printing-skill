@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.4",
+  "publishing_enabled": null,
+  "primary_platform": null,
+  "platforms": [],
+  "platform_entry_fields": {
+    "platform": null,
+    "username": null,
+    "profile_url": null,
+    "uploads_url": null,
+    "access_method": "official_integration | authorized_browser | user_export | public_read_only | unknown",
+    "ownership_or_editor_access_evidence_ref": null,
+    "access_verified_at": null
+  },
+  "publication_approval_required": true,
+  "public_comment_approval_required": true,
+  "preferred_license": null,
+  "monetization_preferences": null,
+  "registry_reference": null,
+  "last_updated": null
+}

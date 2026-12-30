@@ -1,0 +1,61 @@
+{
+  "schema_version": "0.4-maintenance",
+  "revision_class": "listing_only",
+  "platform": null,
+  "listing_url": null,
+  "model_id": null,
+  "baseline_profile_ids": [],
+  "intended_profile_ids": [],
+  "baseline_evidence_ref": null,
+  "change_set_ref": null,
+  "approved_change_set_ref": null,
+  "changed_fields": [],
+  "approved_fields": [],
+  "attestations": {
+    "owner_edit_authorized": false,
+    "current_rules_reviewed": false,
+    "baseline_claims_and_historical_evidence_reviewed": false,
+    "no_new_unverified_claims": false,
+    "files_and_profile_settings_unchanged": false,
+    "license_and_upstream_attribution_unchanged": false,
+    "photo_provenance_and_gallery_reviewed": false,
+    "privacy_reviewed": false,
+    "editor_preview_rendered_reviewed": false,
+    "non_bom_program_enrollment_unchanged": false
+  },
+  "platform_evidence_ref": null,
+  "historical_physical_evidence_ref": null,
+  "gallery": {
+    "minimum_real_gallery_views_required": null,
+    "qualifying_distinct_gallery_views": null,
+    "cover_excluded_from_gallery_count": null,
+    "evidence_ref": null,
+    "new_photos": [],
+    "new_photo_fields": {
+      "file": null,
+      "sha256": null,
+      "original_capture_id": null,
+      "matching_print_reviewed": false,
+      "rights_verified": false,
+      "rights_evidence_ref": null
+    }
+  },
+  "bom": {
+    "decision": null,
+    "actual_items_and_quantities_reviewed": false,
+    "monetization_changed": false,
+    "separate_owner_approval_ref": null,
+    "current_terms_ref": null,
+    "upstream_permission_evidence_ref": null,
+    "eligibility_review_ref": null
+  },
+  "production_archives": [],
+  "production_archive_fields": {
+    "profile_id": null,
+    "status": null,
+    "sha256": null,
+    "file": null,
+    "evidence_ref": null,
+    "limitation": null
+  }
+}

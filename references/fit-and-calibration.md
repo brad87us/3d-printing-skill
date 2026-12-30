@@ -75,3 +75,6 @@ Prusa FDM design guidance (clearances depend on geometry, orientation, calibrati
 Prusa extrusion multiplier guidance (material/spool variability; a reference for general principle, not Bambu-specific settings): https://help.prusa3d.com/article/extrusion-multiplier-calibration_2257
 Bambu Studio official source strings describe flow-ratio/dynamics calibration and filament condition context: https://github.com/bambulab/BambuStudio/blob/master/bbl/i18n/BambuStudio.pot
 Always verify exact model, filament and manufacturer documentation before giving actual calibration/drying/maintenance instructions.
+
+## Avoid redundant controls; keep integration gates
+Use already observed controls and comparable coupons when they answer the same question; if a known-loose or known-failed specimen does not need repeating, document the previous artifact/configuration, shared interface, evidence, difference and reason. Reprint only if setup, geometry, condition, uncertainty or risk makes prior evidence insufficient. A component fit/retention or reinforcement coupon is not acceptance of the full assembly. Preserve approved mating surfaces and separately validate intentional fit/contact and integrated ordinary use; do not convert qualitative results into exact force or cycle claims.

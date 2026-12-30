@@ -64,3 +64,5 @@ Do not publish this template as-is. Fill confirmed fields; omit irrelevant headi
 - [Actual uploader default selection checked; no claim of commission eligibility]
 
 Use individual copy-ready fields. Check pasted rich text in actual editor and preview. After user publishes request URL and use assets/makerworld-live-qa.md.
+
+For manual revisions provide complete replacement text for each affected field (main description and profile descriptions independently); preserve unchanged content and formatting. Clarify variant scope and physical test evidence, not just compatible-printer labels.

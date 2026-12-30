@@ -65,3 +65,8 @@ Each requirement has an ID, value/unit, datum, evidence/source, status, acceptan
 - FDM design guide (Fast Radius): https://www.fastradius.com/wp-content/uploads/2022/04/fdm-dfm-design-guide.pdf (anisotropy and creep).
 - Bambu manufacturer MakerWorld instructions (user provided URL; publication requirements to verify separately): https://wiki.bambulab.com/en/makerworld/tutorials/model-upload-guidelines .
 
+## Scoped supports and alternative build envelopes
+Inspect downward-facing unsupported islands, elevated cantilevers and bridges in each placed instance (including repeated parts across plates); static geometry is a risk screen, not actual layer-path evidence. Verify global, plate, object and part settings including inheritance/overrides using the native slicer, then inspect actual supports, island warnings, removal/access and contact surfaces on every relevant plate. Prefer localized support or orientation changes while preserving validated interfaces; avoid changing unrelated objects. Re-slice exact affected profiles. No universal support gap/type or angle.
+When a smaller printer cannot hold the full kit, first consider logical repacking and a functional standalone subset with explicit included/excluded parts. Preserve scale and proven mating geometry; independently verify official usable XYZ envelope, reserved areas, actual brims/supports and all plates, including tallest part at limit. Don't infer compatibility from nominal volume alone. Treat unprinted printer/profile variants as private test-ready until matching physical and photo evidence exists.
+
+For batches, validate one representative integrated assembly before multiplying a new unvalidated part when that can reduce waste; a digital multi-copy layout may be prepared earlier.
