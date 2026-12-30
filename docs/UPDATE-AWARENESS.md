@@ -1,11 +1,10 @@
 # Prelaunch release-awareness procedure
 
-Candidate v0.4.0-beta.2 is based on the already verified private v0.4.0-beta.1.
-The public distribution repository proposed is brad87us/3d-printing-skill-community.
-Its existence, URL, access, release assets and live behavior must be verified
-before first public distribution; no private development source is exposed.
+Candidate v0.4.0-beta.3 is based on verified private v0.4.0-beta.2. The intended single repository is brad87us/3d-printing-skill. Historical source, assets, metadata and settings must be reviewed before a visibility change; the legacy icon remains in prior releases and history. No public release or index exists yet.
 
-- Publish a reviewed, immutable tagged community release and exact install ZIP
+Owner beta.2 installations used a retired staging URL and will need an explicitly verified manual upgrade before update discovery can work.
+
+- Publish a reviewed, immutable tagged public release and exact install ZIP
   first. Keep actual download SHA-256, artifact size, tag and source identity in
   the release receipt. Verify from a logged-out visitor perspective if possible.
 - Only after that verification, publish the small repository-root
@@ -28,6 +27,5 @@ before first public distribution; no private development source is exposed.
   Announce material issues and corrective releases through release notes.
 - GitHub release-only Watch subscriptions are optional, and allow update notices
   even if a user never invokes the skill. GitHub account not required for public
-  download. Public-only icon omission and MIT license remain packaging
-  differences; never copy personal workspace data or private git history.
+  download. The new release omits the unverified legacy icon and includes the MIT license. Never expose personal workspace data or unreviewed historical material.
 - Future plugin distribution is separate, optional and not required.

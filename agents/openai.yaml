@@ -3,8 +3,6 @@ interface:
   short_description: Design, validate, print and maintain published models
   default_prompt: Use $3d-printing to develop, prepare or maintain a printable model,
     verify the deliverables and recommend the next validation step.
-  icon_small: assets/icon.svg
-  icon_large: assets/icon.svg
 policy:
   products:
   - chatgpt
