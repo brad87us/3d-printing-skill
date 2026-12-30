@@ -2,7 +2,7 @@
 
 A private, in-development ChatGPT/Codex skill for functional FDM design, CAD and mesh preparation, fit calibration, slicer workflows, validation, and MakerWorld-ready release preparation.
 
-**Current imported baseline:** installed workflow **0.3 (beta)**. Source was preserved without changes on December 26, 2026. This repository is not a public release or an automatic installer. The development branch contains the 0.4 beta candidate; see [candidate scope and validation](docs/V0.4-DEVELOPMENT.md). The installed version remains 0.3 until separately approved and updated.
+**Development candidate:** v0.4.0-beta.2 adds optional release awareness to the verified private v0.4.0-beta.1 release. The installed version was independently verified as beta.1 on December 30, 2026; candidate changes do not update it. Historical 0.3 import and 0.4 development evidence remain in [candidate scope and validation](docs/V0.4-DEVELOPMENT.md). This repository is not a public distribution or automatic installer.
 
 ## Layout
 
@@ -28,7 +28,11 @@ Do not commit personal equipment data, project records, credentials, third-party
 
 ## License and publication
 
-Private development repository. No distribution license has been selected. Public release, including any beta package, requires explicit owner authorization, privacy and rights review, selected license, documentation, and tests. Vendor tool and platform references do not grant rights to redistribute their software or assets.
+Private authoritative development repository. MIT was selected for a separately reviewed community distribution; this repository and its history remain private. Public release, including any beta package, requires explicit owner authorization, privacy and rights review, selected license, documentation, and tests. Vendor tool and platform references do not grant rights to redistribute their software or assets.
 
 ## Consolidated candidate
 The proposed v0.4.0-beta.1 changes extend component provenance, scoped configuration review, optional private inventory/preferences and published-profile QA. The native archive comparator is a bounded serialized-delta reporter, not a general semantic equivalence checker or replacement for native slicing. See docs/V0.4-DEVELOPMENT.md and docs/VALIDATION.md for dated scope and limitations. Repository tests/docs are excluded from the skill payload.
+
+## Skill update awareness (candidate)
+
+The workflow optionally reads a small public release index (not yet live) and uses an offline, standard-library comparator. It does not download or install updates. See [update guidance](references/skill-updates.md) and [release procedure](docs/UPDATE-AWARENESS.md).

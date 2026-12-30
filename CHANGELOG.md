@@ -1,8 +1,13 @@
 # Changelog
 
-## Unreleased — v0.4.0-beta.1 development candidate
+## Unreleased — v0.4.0-beta.2
 
-Consolidated local candidate; not approved as a release or installed.
+- Add optional, privacy-preserving version awareness, explicit beta/stable selection, and a strict offline release-index comparator. No automatic downloads, installations, telemetry or background schedule.
+- Introduce a release-index publication procedure, public onboarding and regression coverage.
+
+## v0.4.0-beta.1 — private prerelease (2026-12-30)
+
+Private prerelease and owner installation verified. No public release.
 - Added typed source provenance, component acceptance and optional private version-control references.
 - Added scoped per-instance serialized support/bed observations and conservative native 3MF archive comparison.
 - Added functional subset/plate grouping guidance, profile version/review attribution and filter-aware QA.
