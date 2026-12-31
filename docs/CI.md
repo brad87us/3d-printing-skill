@@ -19,16 +19,18 @@ python -m pip install --only-binary=:all: -r requirements-dev.txt -r requirement
 python -m pip check
 python -m coverage run --source=scripts -m unittest discover -s tests -v
 python -m coverage report -m
-python -m ruff check --select E9,F63,F7,F82 scripts tests
-python -m ruff check --select E,F scripts tests
+python -m ruff check --select E,F --output-format github scripts tests
 python -m ruff format --check scripts tests
+python -m ruff check --select E9,F63,F7,F82 --output-format github scripts tests
 ```
 
 The checked-in Ruff configuration sets an 88-character target, Python 3.12,
-and E/F lint rules for scripts and tests. The workflow still reports broader
-lint/formatting findings without failing on them; the focused
-syntax/undefined-name checks are failing checks. Changing enforcement or
-required status checks is a separate review and approval decision.
+and E/F lint rules for scripts and tests. The Python lint job fails on E/F
+lint violations, formatting differences, or focused syntax/undefined-name
+violations. Fix findings locally before merging. Narrow, documented exceptions
+remain permitted by the checked-in configuration or source directives.
+Changing these rules or required status checks is a separate review and
+approval decision.
 
 Keep exceptions narrow and justified. Three test imports intentionally follow
 local path setup (E402). Six docstrings retain exact text in adjacent string
