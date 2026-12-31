@@ -1,12 +1,13 @@
 # Changelog
 
-## Unreleased — v0.4.0-beta.4 development candidate
+## v0.4.0-beta.4 — public prerelease (2026-12-30)
 
 - Improve public source attribution and inspection guidance; document AI-assisted development, data boundaries, optional dependencies and responsible reporting.
 - Refactor dense helper code, including named discovery and preset-resolution steps; preserve normal CLI contracts.
 - Reject invalid or ambiguous 3MF geometry and XML earlier, bound repeated-component expansion, validate numeric expectations, and redact arbitrary private metadata field names in reports.
 - Add synthetic mesh, protected-region, preview, candidate-discovery and privacy regression coverage. Keep publisher and printer actions outside the test suite.
-- Record dependency license metadata, source retrieval gaps and limitations; no change to existing public release index.
+- Record dependency license metadata, source retrieval gaps and limitations. The release index is synchronized separately from the immutable release asset.
+- Published the verified 39-file package as an immutable prerelease; 98/98 local automated regression tests passed during candidate review. No new native slicer or physical tests, clean dependency installation, CI or independent security/provenance audit were performed.
 
 ## v0.4.0-beta.3 — public prerelease (2026-12-30)
 
