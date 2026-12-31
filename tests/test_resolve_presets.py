@@ -1,4 +1,5 @@
 """Synthetic preset fixtures; no vendor files, native slicer or printer."""
+
 import importlib.util
 import json
 import os
@@ -8,10 +9,12 @@ import sys
 import tempfile
 import unittest
 
-SCRIPT = Path(os.environ.get(
-    "PRESET_TEST_SCRIPT",
-    Path(__file__).resolve().parents[1] / "scripts" / "resolve_presets.py",
-)).resolve()
+SCRIPT = Path(
+    os.environ.get(
+        "PRESET_TEST_SCRIPT",
+        Path(__file__).resolve().parents[1] / "scripts" / "resolve_presets.py",
+    )
+).resolve()
 SPEC = importlib.util.spec_from_file_location("preset_test_target", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
@@ -59,8 +62,16 @@ class PresetTests(unittest.TestCase):
 
     def command(self, *filaments):
         out = self.root / "output"
-        args = [sys.executable, str(SCRIPT), str(self.root), str(out),
-                "--machine", "m", "--process", "p"]
+        args = [
+            sys.executable,
+            str(SCRIPT),
+            str(self.root),
+            str(out),
+            "--machine",
+            "m",
+            "--process",
+            "p",
+        ]
         for name in filaments:
             args.extend(["--filament", name])
         result = subprocess.run(args, capture_output=True, text=True)

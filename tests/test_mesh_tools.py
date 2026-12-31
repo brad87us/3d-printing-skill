@@ -1,4 +1,5 @@
 """Synthetic tetrahedra only; no CAD vendor files, printer or account access."""
+
 import json
 from pathlib import Path
 import struct
@@ -14,10 +15,12 @@ from PIL import Image
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
-import mesh_audit
-import mesh_regression
+import mesh_audit  # noqa: E402 - test imports require the local scripts path.
+import mesh_regression  # noqa: E402 - test imports require the local scripts path.
 
-VERTICES = np.array([[0., 0., 0.], [2., 0., 0.], [0., 3., 0.], [0., 0., 4.]])
+VERTICES = np.array(
+    [[0.0, 0.0, 0.0], [2.0, 0.0, 0.0], [0.0, 3.0, 0.0], [0.0, 0.0, 4.0]]
+)
 FACES = np.array([[0, 2, 1], [0, 1, 3], [0, 3, 2], [1, 2, 3]])
 
 
@@ -30,22 +33,21 @@ def write_stl(path, vertices=VERTICES, faces=FACES):
 
 
 def write_3mf(path, model=None, relationships=None):
-    vertices = "".join(
-        f'<vertex x="{x}" y="{y}" z="{z}"/>' for x, y, z in VERTICES
-    )
-    triangles = "".join(
-        f'<triangle v1="{a}" v2="{b}" v3="{c}"/>' for a, b, c in FACES
-    )
+    vertices = "".join(f'<vertex x="{x}" y="{y}" z="{z}"/>' for x, y, z in VERTICES)
+    triangles = "".join(f'<triangle v1="{a}" v2="{b}" v3="{c}"/>' for a, b, c in FACES)
     if model is None:
         model = (
             '<model unit="millimeter"><resources><object id="1"><mesh>'
-            f'<vertices>{vertices}</vertices><triangles>{triangles}</triangles>'
-            '</mesh></object></resources><build>'
+            f"<vertices>{vertices}</vertices><triangles>{triangles}</triangles>"
+            "</mesh></object></resources><build>"
             '<item objectid="1" transform="1 0 0 0 1 0 0 0 1 10 20 30"/>'
-            '</build></model>'
+            "</build></model>"
         )
     if relationships is None:
-        relationships = '<Relationships><Relationship Type="urn:test/3dmodel" Target="/3D/3dmodel.model"/></Relationships>'
+        relationships = (
+            '<Relationships><Relationship Type="urn:test/3dmodel" Target="/'
+            '3D/3dmodel.model"/></Relationships>'
+        )
     with zipfile.ZipFile(path, "w") as archive:
         archive.writestr("_rels/.rels", relationships)
         archive.writestr("3D/3dmodel.model", model)
@@ -62,9 +64,9 @@ class MeshToolTests(unittest.TestCase):
     def test_closed_tetrahedron(self):
         result = mesh_audit.run(self.stl, "millimeter")["meshes"][0]
         self.assertTrue(result["topology_pass"])
-        self.assertEqual(result["extents_mm"], [2., 3., 4.])
+        self.assertEqual(result["extents_mm"], [2.0, 3.0, 4.0])
         self.assertEqual(result["shell_count"], 1)
-        self.assertEqual(result["shells"][0]["signed_volume_mm3"], 4.)
+        self.assertEqual(result["shells"][0]["signed_volume_mm3"], 4.0)
 
     def test_missing_stl_units_rejected(self):
         with self.assertRaises(ValueError):
@@ -86,32 +88,42 @@ class MeshToolTests(unittest.TestCase):
         path = self.root / "translated.3mf"
         write_3mf(path)
         result = mesh_audit.run(path)["meshes"][0]
-        self.assertEqual(result["bounds_mm"], [[10., 20., 30.], [12., 23., 34.]])
+        self.assertEqual(result["bounds_mm"], [[10.0, 20.0, 30.0], [12.0, 23.0, 34.0]])
 
     def test_triangle_order_and_permutation(self):
         triangles = VERTICES[FACES]
-        self.assertTrue(mesh_regression.triangles(triangles, triangles[::-1, ::-1], .001)["match"])
+        self.assertTrue(
+            mesh_regression.triangles(triangles, triangles[::-1, ::-1], 0.001)["match"]
+        )
 
     def test_geometry_change_detected(self):
         triangles = VERTICES[FACES]
         changed = triangles.copy()
-        changed[0, 0, 0] += .5
-        self.assertFalse(mesh_regression.triangles(triangles, changed, .001)["match"])
+        changed[0, 0, 0] += 0.5
+        self.assertFalse(mesh_regression.triangles(triangles, changed, 0.001)["match"])
 
     def test_protected_region_detects_change(self):
         triangles = VERTICES[FACES]
         changed = triangles.copy()
         changed[:, :, 2] *= 2
-        region = [0., 0., 0., 2., 3., 8.]
-        self.assertGreater(mesh_regression.region(triangles, changed, 2, region, .37, .001)["mismatch_count"], 0)
+        region = [0.0, 0.0, 0.0, 2.0, 3.0, 8.0]
+        self.assertGreater(
+            mesh_regression.region(triangles, changed, 2, region, 0.37, 0.001)[
+                "mismatch_count"
+            ],
+            0,
+        )
 
     def test_relationship_xml_declaration_rejected(self):
         path = self.root / "declaration.3mf"
-        write_3mf(path, relationships=(
-            '<!DOCTYPE Relationships [<!ENTITY fixture "unused">]>'
-            '<Relationships><Relationship Type="urn:test/3dmodel" '
-            'Target="/3D/3dmodel.model"/></Relationships>'
-        ))
+        write_3mf(
+            path,
+            relationships=(
+                '<!DOCTYPE Relationships [<!ENTITY fixture "unused">]>'
+                '<Relationships><Relationship Type="urn:test/3dmodel" '
+                'Target="/3D/3dmodel.model"/></Relationships>'
+            ),
+        )
         with self.assertRaises(ValueError):
             mesh_audit.run(path)
 
@@ -130,7 +142,10 @@ class MeshToolTests(unittest.TestCase):
         write_3mf(path)
         with zipfile.ZipFile(path) as z:
             model = z.read("3D/3dmodel.model").decode()
-        model = model.replace("</resources>", model.split("<resources>")[1].split("</resources>")[0] + "</resources>")
+        model = model.replace(
+            "</resources>",
+            model.split("<resources>")[1].split("</resources>")[0] + "</resources>",
+        )
         write_3mf(path, model=model)
         with self.assertRaises(ValueError):
             mesh_audit.run(path)
@@ -160,9 +175,17 @@ class MeshToolTests(unittest.TestCase):
 
     def test_nonfinite_expectation_rejected(self):
         cmd = [
-            sys.executable, str(SCRIPTS / "mesh_audit.py"), str(self.stl),
-            "--stl-units", "millimeter", "--expected-extents-mm", "2", "3", "4",
-            "--dimension-tol-mm", "inf",
+            sys.executable,
+            str(SCRIPTS / "mesh_audit.py"),
+            str(self.stl),
+            "--stl-units",
+            "millimeter",
+            "--expected-extents-mm",
+            "2",
+            "3",
+            "4",
+            "--dimension-tol-mm",
+            "inf",
         ]
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=20)
         self.assertEqual(json.loads(result.stdout)["status"], "ERROR")
@@ -170,8 +193,15 @@ class MeshToolTests(unittest.TestCase):
     def test_preview_creates_geometry_image(self):
         output = self.root / "preview.png"
         result = subprocess.run(
-            [sys.executable, str(SCRIPTS / "preview_mesh.py"), str(output), str(self.stl)],
-            capture_output=True, text=True, timeout=30,
+            [
+                sys.executable,
+                str(SCRIPTS / "preview_mesh.py"),
+                str(output),
+                str(self.stl),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
         with Image.open(output) as image:

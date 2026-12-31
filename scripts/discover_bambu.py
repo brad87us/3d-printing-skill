@@ -1,4 +1,11 @@
-"""List candidate Bambu Studio installations; does not execute binaries or establish provenance."""
+# fmt: off
+# Preserve the exact docstring (also used as CLI help by some tools).
+(
+    'List candidate Bambu Studio installations; does not execute '
+    'binaries or establish provenance.'
+)
+# fmt: on
+
 import argparse
 import json
 import os
@@ -50,7 +57,8 @@ def candidate_paths(roots):
         for directory in (root, root / "bin", root / "squashfs-root"):
             if directory.is_dir():
                 paths.extend(
-                    directory / name for name in EXECUTABLE_NAMES
+                    directory / name
+                    for name in EXECUTABLE_NAMES
                     if (directory / name).is_file()
                 )
                 paths.extend(directory.glob("BambuStudio*.AppImage"))
@@ -67,17 +75,26 @@ def profile_candidates(path, resolved):
         Path("/usr/share/BambuStudio/resources/profiles/BBL"),
         resolved.parent / "resources/profiles/BBL",
     ]
-    return sorted({
-        str(folder.resolve())
-        for folder in candidates
-        if all((folder / kind).is_dir() for kind in ("machine", "process", "filament"))
-    })
+    return sorted(
+        {
+            str(folder.resolve())
+            for folder in candidates
+            if all(
+                (folder / kind).is_dir() for kind in ("machine", "process", "filament")
+            )
+        }
+    )
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", action="append", type=Path, default=[],
-                        help="Explicit trusted search directory, not recursive")
+    parser.add_argument(
+        "--root",
+        action="append",
+        type=Path,
+        default=[],
+        help="Explicit trusted search directory, not recursive",
+    )
     args = parser.parse_args()
     results = {}
     for path in candidate_paths(search_roots(args.root)):
@@ -94,15 +111,24 @@ def main():
             "provenance_verified": False,
         }
 
-    print(json.dumps({
-        "status": "CANDIDATES_REQUIRE_PROVENANCE_CHECK" if results else "NO_CANDIDATES_FOUND",
-        "candidates": list(results.values()),
-        "next": (
-            "Verify release/provenance and exact version before executing; inspect official "
-            "resources; use explicit --root for known prior installed locations. "
-            "No download or execution performed."
-        ),
-    }, indent=2))
+    print(
+        json.dumps(
+            {
+                "status": "CANDIDATES_REQUIRE_PROVENANCE_CHECK"
+                if results
+                else "NO_CANDIDATES_FOUND",
+                "candidates": list(results.values()),
+                "next": (
+                    "Verify release/provenance and exact version before "
+                    "executing; inspect official "
+                    "resources; use explicit --root for known prior "
+                    "installed locations. "
+                    "No download or execution performed."
+                ),
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":
