@@ -59,10 +59,7 @@ def actual_hash(base, name):
     return h.hexdigest()
 
 
-def run(manifest):
-    m = json.loads(manifest.read_text())
-    base = manifest.resolve().parent
-    blockers, review, observations = [], [], []
+def _check_listing_scope(m, blockers):
     if m.get("schema_version") != "0.4-maintenance":
         blockers.append("Use schema 0.4-maintenance; do not invent missing evidence")
     if m.get("revision_class") != "listing_only":
@@ -121,6 +118,10 @@ def run(manifest):
                 "changes through listing-only gate"
             )
         )
+    return ids, changed
+
+
+def _check_archives(m, base, ids, blockers, review, observations):
     archives = m.get("production_archives")
     if not isinstance(archives, list) or not archives:
         blockers.append("Record production archive status for each baseline profile")
@@ -168,6 +169,9 @@ def run(manifest):
         blockers.append(
             "Exactly one archive status record per baseline profile is required"
         )
+
+
+def _check_gallery(m, base, changed, blockers):
     g = m.get("gallery") or {}
     minimum, count = (
         g.get("minimum_real_gallery_views_required"),
@@ -227,6 +231,9 @@ def run(manifest):
                 im.verify()
         except (OSError, ValueError, ImportError, KeyError, TypeError):
             blockers.append(label + ": file cannot be verified")
+
+
+def _check_bom(m, changed, blockers, review):
     bom = m.get("bom") or {}
     decision = bom.get("decision")
     if decision not in ("preserved", "changed", "not_applicable"):
@@ -254,6 +261,16 @@ def run(manifest):
         review.append(
             "Verify actual live BOM and creator-support status; payout not proved"
         )
+
+
+def run(manifest):
+    m = json.loads(manifest.read_text())
+    base = manifest.resolve().parent
+    blockers, review, observations = [], [], []
+    ids, changed = _check_listing_scope(m, blockers)
+    _check_archives(m, base, ids, blockers, review, observations)
+    _check_gallery(m, base, changed, blockers)
+    _check_bom(m, changed, blockers, review)
     status = (
         "BLOCKED"
         if blockers
