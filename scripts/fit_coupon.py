@@ -2,7 +2,9 @@
 from pathlib import Path
 import json, math, argparse
 import cadquery as cq
-arg=argparse.ArgumentParser(description=__doc__);arg.add_argument('output',type=Path);args=arg.parse_args()
+arg=argparse.ArgumentParser(description=__doc__)
+arg.add_argument('output',type=Path)
+args=arg.parse_args()
 P=args.output.resolve()
 P.mkdir(exist_ok=True)
 nominal=6.0
@@ -38,6 +40,20 @@ pin_diameters=sorted(2*f._geomAdaptor().Cylinder().Radius() for f in pin.faces()
 assert pin_diameters==[nominal,12.]
 expected=54*12*thickness-1.5*3*thickness-sum(math.pi*(d/2)**2*thickness for d in diameters)
 assert abs(plate.val().Volume()-expected)<1e-6
-manifest={'purpose':'synthetic fit experiment; no universal tolerance or printer calibration claim','nominal_pin_diameter_mm':nominal,'hole_diameters_mm':diameters,'diametral_clearance_mm':clearances,'per_side_clearance_mm':[c/2 for c in clearances],'hole_centers_x_mm':centers,'read_from':'notched end (negative X)','plate_thickness_mm':thickness,'plate_exact_volume_mm3':plate.val().Volume(),'expected_volume_mm3':expected,'pin_diameters_mm':pin_diameters,'verified_cylinders':sorted(cyls),'units':'mm'}
+manifest={
+    'purpose':'synthetic fit experiment; no universal tolerance or printer calibration claim',
+    'nominal_pin_diameter_mm':nominal,
+    'hole_diameters_mm':diameters,
+    'diametral_clearance_mm':clearances,
+    'per_side_clearance_mm':[c/2 for c in clearances],
+    'hole_centers_x_mm':centers,
+    'read_from':'notched end (negative X)',
+    'plate_thickness_mm':thickness,
+    'plate_exact_volume_mm3':plate.val().Volume(),
+    'expected_volume_mm3':expected,
+    'pin_diameters_mm':pin_diameters,
+    'verified_cylinders':sorted(cyls),
+    'units':'mm',
+}
 (P/'fit_coupon_manifest.json').write_text(json.dumps(manifest,indent=2))
 print(json.dumps(manifest,indent=2))

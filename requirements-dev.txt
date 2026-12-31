@@ -1,0 +1,7 @@
+# Observed direct development dependencies on Python 3.12; not a transitive lockfile.
+numpy==2.3.5
+scipy==1.17.0
+matplotlib==3.10.8
+Pillow==13.0.0
+cadquery==2.7.0
+PyYAML==6.0.3
