@@ -55,6 +55,41 @@ def load(path, units, index):
     }
 
 
+def _candidate_errors(a, b, candidates):
+    """Yield ordered candidate pairs and exact six-permutation distances."""
+    perms = list(itertools.permutations(range(3)))
+    pairs = ((i, j) for i, ids in enumerate(candidates) for j in ids)
+    # Keep the original scalar path for unusual direct-call inputs, dtypes,
+    # custom floating-point error handling and extreme coordinates that could
+    # overflow the vectorized norm. Normal STL/3MF arrays are float64.
+    safe_magnitude = np.sqrt(np.finfo(np.float64).max) / 4
+    if not (
+        type(a) is np.ndarray
+        and type(b) is np.ndarray
+        and a.dtype == b.dtype == np.float64
+        and a.shape[1:] == b.shape[1:] == (3, 3)
+        and np.geterr()
+        == {"divide": "warn", "over": "warn", "under": "ignore", "invalid": "warn"}
+        and np.max(np.abs(a), initial=0.0) <= safe_magnitude
+        and np.max(np.abs(b), initial=0.0) <= safe_magnitude
+    ):
+        for i, j in pairs:
+            err = min(
+                float(np.linalg.norm(a[i] - b[j, list(p)], axis=1).max()) for p in perms
+            )
+            yield i, j, err
+        return
+
+    # Limit temporary coordinate arrays to 4096 pairs, independent of the
+    # candidate graph size. Preserve pair order for the sparse matching step.
+    while block := list(itertools.islice(pairs, 4096)):
+        i, j = np.asarray(block).T
+        delta = a[i][:, None] - b[j][:, perms]
+        distances = np.linalg.norm(delta, axis=-1).max(axis=2).min(axis=1)
+        for (row, col), err in zip(block, distances):
+            yield row, col, float(err)
+
+
 def triangles(a, b, tol):
     # Centroid search is necessary, not sufficient. Compare six vertex permutations;
     # find a one-to-one match (not just bidirectional nearest neighbors).
@@ -78,16 +113,11 @@ def triangles(a, b, tol):
     rows = []
     cols = []
     errors = {}
-    perms = list(itertools.permutations(range(3)))
-    for i, ids in enumerate(candidates):
-        for j in ids:
-            err = min(
-                float(np.linalg.norm(a[i] - b[j, list(p)], axis=1).max()) for p in perms
-            )
-            if err <= tol:
-                rows.append(i)
-                cols.append(j)
-                errors[i, j] = err
+    for i, j, err in _candidate_errors(a, b, candidates):
+        if err <= tol:
+            rows.append(i)
+            cols.append(j)
+            errors[i, j] = err
     g = csr_matrix(
         (np.ones(len(rows), dtype=np.int8), (rows, cols)), shape=(len(a), len(b))
     )
