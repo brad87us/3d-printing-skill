@@ -3,7 +3,7 @@
   "skill": "3d-printing",
   "stable": null,
   "beta": {
-    "version": "v0.4.0-beta.3",
-    "sha256": "d333a877211db22e0e7bb9af063b85b87ea6266bd18569b385aa577260e4908b"
+    "version": "v0.4.0-beta.4",
+    "sha256": "741e9c3c6478b92729e3e3a729c6e272f9cac53f0f8d3f04dc214aa6a6692a94"
   }
 }
