@@ -42,3 +42,39 @@ Verified 48/48 private main source blobs against tree 5ae3e9ae4b0164f75b1d8835a1
 ## Single-repository beta.3 candidate — 2026-12-30
 
 52/52 local base source paths matched the verified original main tree 671272386ff9146513b930a4b88db92b5bef091b by Git blob SHA and size. Existing owner installation matched all 39 beta.2 release members. 66/66 offline tests passed, including exact canonical repository URL and beta.2 upgrade comparison. Python AST/JSON/YAML/frontmatter checks passed; old icon and metadata references omitted from new source. No public endpoint, installer update, native slicer or physical test performed. Historical icon rights remain unresolved; prior releases and history must not be exposed pending disposition.
+
+## beta.4 trust/readability draft — 2026-12-30 (local review only)
+
+Verified all 54 base files by byte size and Git blob SHA against main
+80172893bd8d2c4e45eef74ad7a55a41340933c3. Existing 66 tests passed on the base
+and the draft. Seven new synthetic preset-resolution tests passed on both
+the original and revised resolver (inheritance, missing/cyclic/invalid names,
+name mismatch, ordered multi-filament output and no profile writes on failed
+resolution). Draft suite: 73/73. Twelve of thirteen helpers have identical
+abstract syntax trees and preserved comment tokens; the resolver was intentionally
+rewritten for clarity and covered by the new tests. All thirteen CLI help calls
+completed. Synthetic CadQuery coupon generation, both single-shell STL audits
+and identical-pin mesh regression passed their scoped checks. This is not new
+native slicing, actual physical printing, dependency clean-install, or security
+validation. The readability pass does not remove all dense expressions; further
+manual code review, targeted tests and source/license review are outstanding.
+The installed skill and release index remain beta.3. The source at this stage is
+a development review, not a beta.4 installation package.
+
+## beta.4 phase 2 candidate — 2026-12-30
+
+Expanded the synthetic suite to 98 cases; 89 passed before the security/QA
+changes, four new behavioral defects reproduced on the phase 1 version
+(duplicate object IDs, negative triangle indices before preview, XML
+relationship DTD acceptance, arbitrary private field labels echoed).
+All added tests pass on the phase 2 candidate, including instance/geometry
+budget handling, invalid numerical expectations and refusal of unsupported
+UTF-16 XML in the affected prototype readers. Discovery was rewritten into
+named read-only stages and tested with a synthetic executable that must not
+be invoked. Formatting-only edits were checked for AST equivalence as applied.
+This is targeted testing, not comprehensive security validation. Current
+runtime dependencies are installed; pip check reported no broken requirements.
+Clean isolated dependency installation and CI were not run. No native slicing,
+physical test or external installation performed. Public case study drafts
+are held privately pending listing/photo review. Source links were checked
+for retrieval with limitations recorded, not every claim or copyright cleared.

@@ -1,10 +1,18 @@
 # Changelog
 
-## Unreleased — v0.4.0-beta.3
+## Unreleased — v0.4.0-beta.4 development candidate
+
+- Improve public source attribution and inspection guidance; document AI-assisted development, data boundaries, optional dependencies and responsible reporting.
+- Refactor dense helper code, including named discovery and preset-resolution steps; preserve normal CLI contracts.
+- Reject invalid or ambiguous 3MF geometry and XML earlier, bound repeated-component expansion, validate numeric expectations, and redact arbitrary private metadata field names in reports.
+- Add synthetic mesh, protected-region, preview, candidate-discovery and privacy regression coverage. Keep publisher and printer actions outside the test suite.
+- Record dependency license metadata, source retrieval gaps and limitations; no change to existing public release index.
+
+## v0.4.0-beta.3 — public prerelease (2026-12-30)
 
 - Consolidate intended public distribution and development to the original repository; redirect advisory version index and links.
 - Provide public onboarding, MIT license and contribution guidance; omit the unverified legacy icon from new packages.
-- Existing beta.1 and beta.2 tags and binaries remain private pending historical rights review. No index is live.
+- Historical beta.1 and beta.2 artifacts retained; the repository subsequently became public. The advisory release index was separately activated after the beta.3 release. Prior tags and released bytes were preserved.
 
 ## v0.4.0-beta.2 — private prerelease (2026-12-30)
 

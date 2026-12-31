@@ -84,11 +84,16 @@ class UpdateTests(unittest.TestCase):
                 p = subprocess.run([sys.executable,str(script),str(missing),*extra],capture_output=True,text=True)
                 self.assertEqual(p.returncode, code)
                 self.assertEqual(json.loads(p.stdout)["status"],expected)
-            missing.write_bytes(manifest(beta="v0.4.0-beta.4"))
+            # Exercise local version detection against a genuinely newer fixture.
+            local_version = check.installed_version()
+            major, minor, patch, is_stable, beta_number = check.version_key(local_version)
+            newer = (f"v{major}.{minor}.{patch+1}" if is_stable
+                     else f"v{major}.{minor}.{patch}-beta.{beta_number+1}")
+            missing.write_bytes(manifest(beta=newer))
             p = subprocess.run([sys.executable,str(script),str(missing)],capture_output=True,text=True)
             self.assertEqual(p.returncode,0)
             self.assertEqual(json.loads(p.stdout)["status"],"UPDATE_AVAILABLE")
-            self.assertEqual(json.loads(p.stdout)["installed"],"v0.4.0-beta.3")
+            self.assertEqual(json.loads(p.stdout)["installed"],local_version)
 
 if __name__ == "__main__":
     unittest.main()

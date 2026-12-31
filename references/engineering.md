@@ -62,7 +62,7 @@ Each requirement has an ID, value/unit, datum, evidence/source, status, acceptan
 - Bambu filament comparison guide: https://cms.bblmw.com/Bambu_Filament_Guide_77b0b697ca.pdf ; exact PETG Translucent TDS: https://store.bblcdn.com/s6/default/1331c568c30c46c89ec1e8fdfe50aec7/Bambu_PETG_Translucent_Technical_Data_Sheet.pdf (test-specific values; product page may quote different test loads).
 - Bambu Smooth PEI: https://bambu-lab-global.myshopify.com/products/bambu-smooth-pei-plate ; Textured PEI: https://bambu-lab-global.myshopify.com/products/bambu-textured-pei-plate ; TPU for AMS: https://bambulab-us.myshopify.com/products/tpu-for-ams .
 - Prusa modeling guidance https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135 ; infill https://help.prusa3d.com/article/infill_42 . General FDM principles only; Prusa-specific profile values are not Bambu defaults.
-- FDM design guide (Fast Radius): https://www.fastradius.com/wp-content/uploads/2022/04/fdm-dfm-design-guide.pdf (anisotropy and creep).
+- Historical Fast Radius FDM guide: https://www.fastradius.com/wp-content/uploads/2022/04/fdm-dfm-design-guide.pdf (anisotropy and creep). Rechecked 2026-12-30: redirects to a generic manufacturing page; original PDF unavailable, do not rely on it as current evidence. Use exact material data and independently supported engineering principles.
 - Bambu manufacturer MakerWorld instructions (user provided URL; publication requirements to verify separately): https://wiki.bambulab.com/en/makerworld/tutorials/model-upload-guidelines .
 
 ## Scoped supports and alternative build envelopes

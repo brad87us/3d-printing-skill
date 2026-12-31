@@ -1,9 +1,19 @@
 # 3D Printing Skill for ChatGPT
 
-**v0.4.0-beta.3 — public testing preview candidate.** Download only once the versioned release asset is available. An independent, open-source workflow
+**Current published beta: v0.4.0-beta.3.** The beta.4 candidate is under review and not yet released. An independent, open-source workflow
 for designing, modifying, preparing and validating FDM-printable models, focused
 on Bambu Lab printers, Bambu Studio and MakerWorld. Not affiliated with or
 endorsed by Bambu Lab, MakerWorld or OpenAI.
+
+## About the project
+
+I'm Brad, with a background in data and analytics and a growing interest in software development. I use AI to assist with technical implementation, documentation and efficiency. I direct the requirements and design decisions, review outputs, test the workflow and approve releases. This is a learning project; it has not received a comprehensive independent code or security audit. Constructive feedback is welcome.
+
+- [Sources and evidence](docs/SOURCES.md) — manufacturer guidance, external references and the limits of historical provenance.
+- [Inspect and test before installing](docs/INSPECT-AND-TEST.md) — what the package contains, optional scripts, dependencies and data handling.
+- [Optional dependencies and licensing](docs/DEPENDENCIES.md) — observed direct dependency versions and declared licenses.
+- [Validation history](docs/VALIDATION.md) — what has and has not been tested.
+- [Security reporting](SECURITY.md) — how to report a concern privately.
 
 ## What it can help with
 
@@ -30,6 +40,8 @@ to use the basic guidance. Some file-generation and verification features depend
 on available tools; missing tools should result in explicit fallback guidance, not
 a claim of verification. Check the actual 3MF, settings, plate and preview in your
 slicer before printing. Use appropriate physical testing for fit and function.
+
+You can read the complete source in GitHub before installing. Compare the release ZIP checksum against the release information. See the inspection guide for an offline test command and scope.
 
 ## Updates
 
