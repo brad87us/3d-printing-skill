@@ -1,6 +1,6 @@
 """Local synthetic archive and candidate executable tests."""
+
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -10,7 +10,7 @@ import zipfile
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
-import public_3mf_privacy as privacy
+import public_3mf_privacy as privacy  # noqa: E402 - test imports require the local scripts path.
 
 
 def archive(path, core=None, extra=None):
@@ -23,9 +23,12 @@ def archive(path, core=None, extra=None):
         z.writestr("[Content_Types].xml", "<Types/>")
         z.writestr("_rels/.rels", "<Relationships/>")
         z.writestr(privacy.CORE, core)
-        z.writestr("Metadata/project_settings.config", json.dumps({"email": "fixture@example.invalid"}))
+        z.writestr(
+            "Metadata/project_settings.config",
+            json.dumps({"email": "fixture@example.invalid"}),
+        )
         z.writestr("Metadata/model_settings.config", "<config/>")
-        for name, content in (extra or []):
+        for name, content in extra or []:
             z.writestr(name, content)
 
 
@@ -74,23 +77,38 @@ class PrivacyTests(unittest.TestCase):
                 privacy.scan(z)
 
     def test_duplicate_id_rejected(self):
-        archive(self.source, core='<model><metadata name="DesignerUserId">a</metadata><metadata name="DesignerUserId">b</metadata></model>')
+        archive(
+            self.source,
+            core=(
+                '<model><metadata name="DesignerUserId">a</metadata>'
+                '<metadata name="DesignerUserId">b</metadata></model>'
+            ),
+        )
         with self.assertRaises(ValueError):
             privacy.sanitize(self.source, self.root / "out.3mf")
 
     def test_arbitrary_sensitive_key_not_echoed(self):
-        archive(self.source, extra=[("Metadata/custom.json", json.dumps({
-            "password_synthetic_private_value": "fixture"
-        }))])
+        archive(
+            self.source,
+            extra=[
+                (
+                    "Metadata/custom.json",
+                    json.dumps({"password_synthetic_private_value": "fixture"}),
+                )
+            ],
+        )
         with zipfile.ZipFile(self.source) as z:
             result = privacy.scan(z)
         self.assertNotIn("synthetic_private_value", json.dumps(result))
         self.assertTrue(result["review_flags"])
 
     def test_utf16_xml_sanitization_refused(self):
-        archive(self.source, core=(
-            '<model><metadata name="DesignerUserId">synthetic-id</metadata></model>'
-        ).encode("utf-16"))
+        archive(
+            self.source,
+            core=(
+                '<model><metadata name="DesignerUserId">synthetic-id</metadata></model>'
+            ).encode("utf-16"),
+        )
         with self.assertRaisesRegex(ValueError, "encoding"):
             privacy.sanitize(self.source, self.root / "out.3mf")
 
@@ -107,18 +125,27 @@ class DiscoveryTests(unittest.TestCase):
             root = Path(temp)
             candidate = root / "bambu-studio"
             marker = root / "executed"
-            candidate.write_text("#!/bin/sh\ntouch \"$(dirname \"$0\")/executed\"\n")
+            candidate.write_text('#!/bin/sh\ntouch "$(dirname "$0")/executed"\n')
             candidate.chmod(0o700)
             profiles = root / "resources" / "profiles" / "BBL"
             for kind in ("machine", "process", "filament"):
                 (profiles / kind).mkdir(parents=True)
             result = subprocess.run(
-                [sys.executable, str(SCRIPTS / "discover_bambu.py"), "--root", str(root)],
-                capture_output=True, text=True, timeout=20,
+                [
+                    sys.executable,
+                    str(SCRIPTS / "discover_bambu.py"),
+                    "--root",
+                    str(root),
+                ],
+                capture_output=True,
+                text=True,
+                timeout=20,
             )
             self.assertEqual(result.returncode, 0, result.stderr)
             rows = json.loads(result.stdout)["candidates"]
-            selected = next(row for row in rows if row["resolved_path"] == str(candidate.resolve()))
+            selected = next(
+                row for row in rows if row["resolved_path"] == str(candidate.resolve())
+            )
             self.assertFalse(selected["provenance_verified"])
             self.assertIn(str(profiles.resolve()), selected["profile_root_candidates"])
             self.assertFalse(marker.exists())

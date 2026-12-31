@@ -1,4 +1,5 @@
-"""Synthetic offline cases. No live models, accounts, user records, or production writes."""
+"Synthetic offline cases. No live models, accounts, user records, or production writes."
+
 import copy
 import hashlib
 import importlib.util
@@ -10,7 +11,9 @@ import unittest
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("maintenance", ROOT / "scripts/maintenance_preflight.py")
+spec = importlib.util.spec_from_file_location(
+    "maintenance", ROOT / "scripts/maintenance_preflight.py"
+)
 maintenance = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(maintenance)
 
@@ -24,18 +27,36 @@ class MaintenanceTests(unittest.TestCase):
         self.m = json.loads((ROOT / "assets/maintenance-manifest.json").read_text())
         artifact = self.root / "baseline.bin"
         artifact.write_bytes(b"synthetic bytes; not a real native project")
-        self.m.update(platform="Example Platform", listing_url="https://example.invalid/model/123",
-                      model_id="123", baseline_profile_ids=["p1"], intended_profile_ids=["p1"],
-                      baseline_evidence_ref="synthetic-baseline-record", change_set_ref="change-1",
-                      approved_change_set_ref="change-1", changed_fields=["description"],
-                      approved_fields=["description"], platform_evidence_ref="synthetic-rules",
-                      historical_physical_evidence_ref="synthetic-print-record")
+        self.m.update(
+            platform="Example Platform",
+            listing_url="https://example.invalid/model/123",
+            model_id="123",
+            baseline_profile_ids=["p1"],
+            intended_profile_ids=["p1"],
+            baseline_evidence_ref="synthetic-baseline-record",
+            change_set_ref="change-1",
+            approved_change_set_ref="change-1",
+            changed_fields=["description"],
+            approved_fields=["description"],
+            platform_evidence_ref="synthetic-rules",
+            historical_physical_evidence_ref="synthetic-print-record",
+        )
         self.m["attestations"] = {k: True for k in maintenance.FLAGS}
-        self.m["production_archives"] = [dict(profile_id="p1", status="retrieved", file="baseline.bin",
-                       sha256=hashlib.sha256(artifact.read_bytes()).hexdigest(), evidence_ref="synthetic-archive")]
-        self.m["gallery"].update(minimum_real_gallery_views_required=3,
-                                 qualifying_distinct_gallery_views=3,
-                                 cover_excluded_from_gallery_count=True, evidence_ref="synthetic-gallery")
+        self.m["production_archives"] = [
+            dict(
+                profile_id="p1",
+                status="retrieved",
+                file="baseline.bin",
+                sha256=hashlib.sha256(artifact.read_bytes()).hexdigest(),
+                evidence_ref="synthetic-archive",
+            )
+        ]
+        self.m["gallery"].update(
+            minimum_real_gallery_views_required=3,
+            qualifying_distinct_gallery_views=3,
+            cover_excluded_from_gallery_count=True,
+            evidence_ref="synthetic-gallery",
+        )
         self.m["bom"].update(decision="preserved", monetization_changed=False)
 
     def run_case(self, m=None):
@@ -48,18 +69,31 @@ class MaintenanceTests(unittest.TestCase):
         self.assertTrue(any(fragment in x for x in result["blockers"]), result)
 
     def test_listing_only_unchanged_historical_evidence(self):
-        self.assertEqual(self.run_case()["status"], "ATTESTATIONS_AND_TESTED_CHECKS_PRESENT")
+        self.assertEqual(
+            self.run_case()["status"], "ATTESTATIONS_AND_TESTED_CHECKS_PRESENT"
+        )
 
     def test_blank_template_blocked(self):
-        self.assertEqual(self.run_case(json.loads((ROOT / "assets/maintenance-manifest.json").read_text()))["status"], "BLOCKED")
+        self.assertEqual(
+            self.run_case(
+                json.loads((ROOT / "assets/maintenance-manifest.json").read_text())
+            )["status"],
+            "BLOCKED",
+        )
 
     def test_missing_binary_review_not_certified(self):
-        self.m["production_archives"][0].update(status="not_retrieved", sha256=None, file=None,
-                                           limitation="No authorized download available")
+        self.m["production_archives"][0].update(
+            status="not_retrieved",
+            sha256=None,
+            file=None,
+            limitation="No authorized download available",
+        )
         self.assertEqual(self.run_case()["status"], "REVIEW")
 
     def test_not_retrieved_cannot_claim_hash(self):
-        self.m["production_archives"][0].update(status="not_retrieved", limitation="Unavailable")
+        self.m["production_archives"][0].update(
+            status="not_retrieved", limitation="Unavailable"
+        )
         self.blocked("unretrieved archive")
 
     def test_binary_changed(self):
@@ -70,8 +104,14 @@ class MaintenanceTests(unittest.TestCase):
         self.m["baseline_profile_ids"].append("p2")
         self.m["intended_profile_ids"].append("p2")
         self.blocked("one archive status record")
-        self.m["production_archives"].append(dict(profile_id="p2", status="not_retrieved",
-            evidence_ref="synthetic-listing", limitation="Not accessible"))
+        self.m["production_archives"].append(
+            dict(
+                profile_id="p2",
+                status="not_retrieved",
+                evidence_ref="synthetic-listing",
+                limitation="Not accessible",
+            )
+        )
         self.assertEqual(self.run_case()["status"], "REVIEW")
 
     def test_technical_route(self):
@@ -104,9 +144,14 @@ class MaintenanceTests(unittest.TestCase):
         self.m["approved_fields"].append("gallery")
         p = self.root / "synthetic.png"
         Image.new("RGB", (20, 20), "red").save(p)
-        return {"file": p.name, "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
-                "original_capture_id": "synthetic-capture", "matching_print_reviewed": True,
-                "rights_verified": True, "rights_evidence_ref": "synthetic-permission"}
+        return {
+            "file": p.name,
+            "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
+            "original_capture_id": "synthetic-capture",
+            "matching_print_reviewed": True,
+            "rights_verified": True,
+            "rights_evidence_ref": "synthetic-permission",
+        }
 
     def test_photo_permission(self):
         p = self.photo()
@@ -121,20 +166,31 @@ class MaintenanceTests(unittest.TestCase):
 
     def test_photo_checks_only(self):
         self.m["gallery"]["new_photos"] = [self.photo()]
-        self.assertEqual(self.run_case()["status"], "ATTESTATIONS_AND_TESTED_CHECKS_PRESENT")
+        self.assertEqual(
+            self.run_case()["status"], "ATTESTATIONS_AND_TESTED_CHECKS_PRESENT"
+        )
 
     def test_bom_separate_permissions(self):
         self.m["changed_fields"].append("bom")
         self.m["approved_fields"].append("bom")
-        self.m["bom"].update(decision="changed", actual_items_and_quantities_reviewed=True,
-                             monetization_changed=True, separate_owner_approval_ref="owner")
+        self.m["bom"].update(
+            decision="changed",
+            actual_items_and_quantities_reviewed=True,
+            monetization_changed=True,
+            separate_owner_approval_ref="owner",
+        )
         self.blocked("upstream_permission_evidence_ref")
-        self.m["bom"].update(current_terms_ref="terms", upstream_permission_evidence_ref="rights",
-                             eligibility_review_ref="program")
+        self.m["bom"].update(
+            current_terms_ref="terms",
+            upstream_permission_evidence_ref="rights",
+            eligibility_review_ref="program",
+        )
         self.assertEqual(self.run_case()["status"], "REVIEW")
 
     def test_bom_without_scope(self):
-        self.m["bom"].update(decision="changed", actual_items_and_quantities_reviewed=True)
+        self.m["bom"].update(
+            decision="changed", actual_items_and_quantities_reviewed=True
+        )
         self.blocked("change scope disagree")
 
     def test_visual_preview_gate(self):

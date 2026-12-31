@@ -24,9 +24,16 @@ python -m ruff check --select E,F scripts tests
 python -m ruff format --check scripts tests
 ```
 
-The workflow reports broader lint/formatting debt without failing on it;
-the focused syntax/undefined-name checks are failing checks. The first runs
-establish a baseline before any checks become required by the branch ruleset.
+The checked-in Ruff configuration sets an 88-character target, Python 3.12,
+and E/F lint rules for scripts and tests. The workflow still reports broader
+lint/formatting findings without failing on them; the focused
+syntax/undefined-name checks are failing checks. Changing enforcement or
+required status checks is a separate review and approval decision.
+
+Keep exceptions narrow and justified. Three test imports intentionally follow
+local path setup (E402). Six docstrings retain exact text in adjacent string
+literals under tightly scoped formatter directives; some supply CLI help.
+Do not silence unrelated findings with broad exclusions.
 No automatic source fixes or merges are performed. Existing direct development
 pins are reused, not replaced. Transitive dependencies are not locked; the first
 hosted install is a real compatibility check, and a missing binary wheel may

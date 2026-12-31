@@ -10,3 +10,9 @@
 - Run appropriate offline syntax, reference, and regression checks; disclose missing runtime/physical tests. Do not invoke real external write operations while testing.
 - Keep `README.md`, `AGENTS.md`, `CHANGELOG.md`, `.gitignore`, and `docs/` as repository management documentation, not automatically installed skill payload.
 - Return commit/PR identifiers, tests, limitations, and observed install state to central development management. Public visibility, release license, collaboration permissions, automated deployment and production modifications require owner approval.
+
+## Code quality
+- Use the repository's pinned development tools and Ruff configuration. Keep names, functions, and comments clear; justify narrowly scoped lint or formatter exceptions.
+- Separate formatting-only cleanup from behavioral refactoring and optimization. Preserve validated behavior and run regression tests; compare representative outputs when feasible.
+- Review duplication, unnecessary dependencies, processing and API calls. Measure performance when a meaningful improvement is claimed; formatting or passing tests alone is not performance evidence.
+- Record unresolved technical debt, exceptions, test evidence and limitations. Escalate changes to required checks, release artifacts or dependencies through their own approval gates.
