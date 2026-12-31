@@ -13,6 +13,7 @@ I'm Brad, with a background in data and analytics and a growing interest in soft
 - [Inspect and test before installing](docs/INSPECT-AND-TEST.md) — what the package contains, optional scripts, dependencies and data handling.
 - [Optional dependencies and licensing](docs/DEPENDENCIES.md) — observed direct dependency versions and declared licenses.
 - [Validation history](docs/VALIDATION.md) — what has and has not been tested.
+- [Repository quality checks](docs/CI.md) — automated tests, lint, coverage, and how to inspect actual results.
 - [Security reporting](SECURITY.md) — how to report a concern privately.
 
 ## What it can help with
