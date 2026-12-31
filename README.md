@@ -1,6 +1,6 @@
 # 3D Printing Skill for ChatGPT
 
-**Current published beta: v0.4.0-beta.4.** An independent, open-source workflow
+**Current published beta: v0.4.0-beta.5.** An independent, open-source workflow
 for designing, modifying, preparing and validating FDM-printable models, focused
 on Bambu Lab printers, Bambu Studio and MakerWorld. Not affiliated with or
 endorsed by Bambu Lab, MakerWorld or OpenAI.
@@ -27,7 +27,7 @@ I'm Brad, with a background in data and analytics and a growing interest in soft
 
 ## Install and use
 
-1. On the [v0.4.0-beta.4 release page](https://github.com/brad87us/3d-printing-skill/releases/tag/v0.4.0-beta.4) download the explicit **3d-printing-v0.4.0-beta.4.zip**
+1. On the [v0.4.0-beta.5 release page](https://github.com/brad87us/3d-printing-skill/releases/tag/v0.4.0-beta.5) download the explicit **3d-printing-v0.4.0-beta.5.zip**
    asset, not GitHub's automatic Source code archive.
 2. Inspect the skill and its optional scripts. In an eligible ChatGPT account,
    open Plugins > Skills > Add > Upload from your computer. Select the ZIP and
