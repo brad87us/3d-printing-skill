@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.4.0-beta.5 — release candidate (2026-12-31)
+## v0.4.0-beta.5 — public prerelease (2026-12-31)
 
 - Improve readability and maintainability of Python helpers, with scoped lint
   exceptions and named internal steps. Preserve existing workflows and CLI
@@ -14,8 +14,10 @@
 - Add documented real-world case studies to the repository, separate from the
   installable skill package. See [examples](docs/examples/README.md).
 - See [validation](docs/VALIDATION.md) for tested scope and limitations.
-  This candidate is not evidence of a published release, new native slicer
-  validation or new physical printing tests.
+  Published and verified the immutable [beta.5 prerelease](https://github.com/brad87us/3d-printing-skill/releases/tag/v0.4.0-beta.5)
+  and exact installation ZIP. All 132 regression tests passed on the merged
+  release source in GitHub Actions; lint, formatting and both CodeQL analyses
+  passed. No new native slicer validation or physical printing tests.
 
 ## v0.4.0-beta.4 — public prerelease (2026-12-30)
 
