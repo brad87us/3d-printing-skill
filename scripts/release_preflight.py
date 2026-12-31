@@ -119,56 +119,7 @@ def inspect_native(p):
         }
 
 
-def run(manifest):
-    m = json.loads(manifest.read_text())
-    root = manifest.resolve().parent
-    blockers = []
-    review = []
-    results = []
-
-    def resolve(f):
-        p = (root / f).resolve()
-        if not p.is_file():
-            raise ValueError("missing file: " + str(f))
-        return p
-
-    def photos(entries, kind):
-        if not entries:
-            blockers.append(kind + ": matching real print photo not supplied")
-        for entry in entries:
-            try:
-                p = resolve(entry["file"])
-                result = inspect_photo(p)
-                if entry.get("sha256") != sha(p):
-                    blockers.append(kind + ": photo hash missing/mismatched")
-                if entry.get("human_confirmed_real_matching_print") is not True:
-                    blockers.append(kind + ": real matching print not attested")
-                if entry.get("image_qa_reviewed") is not True:
-                    blockers.append(kind + ": image QA not reviewed")
-                if not entry.get("original_capture_id"):
-                    blockers.append(kind + ": original capture reference missing")
-                if result["gps_metadata_present"]:
-                    review.append(kind + ": image has GPS metadata")
-                ratio = entry.get("role")
-                w, h = result["size_px"]
-                if ratio == "cover" and w * 3 != h * 4:
-                    review.append(kind + ": web cover is not 4:3; verify current crop")
-                if ratio == "app_cover" and w * 4 != h * 3:
-                    review.append(kind + ": app cover is not 3:4; verify current crop")
-                results.append({"photo": p.name, **result})
-            except Exception as e:
-                blockers.append(kind + ": " + str(e))
-
-    if m.get("schema_version") != "0.3":
-        blockers.append(
-            "Use schema 0.3; migrate earlier manifest without inventing evidence"
-        )
-    if m.get("publication_decision") != "prepare_public":
-        blockers.append("Affirmative publication preparation decision missing")
-    if not m.get("platform_evidence_ref"):
-        blockers.append("Current platform rules/form evidence reference missing")
-    if m.get("attestations", {}).get("uploader_preview_reviewed") is not True:
-        review.append("Uploader/editor preview and paste spacing not reviewed")
+def _check_bom(m, blockers, review):
     bom = m.get("bom") or {}
     if bom.get("hardware_confirmed") is not True:
         blockers.append("Actual hardware/reuse or no hardware not confirmed")
@@ -241,6 +192,9 @@ def run(manifest):
             )
     elif bom.get("entries"):
         review.append("BOM entries supplied despite omitted/not-applicable decision")
+
+
+def _check_exclusive(m, blockers):
     ex = m.get("exclusive") or {}
     if ex.get("decision") not in ("not_requested", "requested"):
         blockers.append("Exclusive program decision missing")
@@ -256,25 +210,9 @@ def run(manifest):
                 "eligibility review and explicit approval"
             )
         )
-    for flag in REQUIRED:
-        if m.get("attestations", {}).get(flag) is not True:
-            blockers.append(flag)
-    if not m.get("revision"):
-        blockers.append("revision missing")
-    if not m.get("license"):
-        blockers.append("license missing")
-    if not m.get("upload_type"):
-        blockers.append("upload type missing")
-    if m.get("upload_type") not in ("original", "remix", "profile_only"):
-        blockers.append("upload type not recognized")
-    if m.get("upload_type") in ("remix", "profile_only") and not m.get("source_url"):
-        blockers.append("upstream source URL missing")
-    if not m.get("title"):
-        blockers.append("title missing")
-    elif len(m["title"]) > 50:
-        review.append(
-            "Title exceeds working 50-char target; live limit must be checked"
-        )
+
+
+def _check_model_photos(m, photos, blockers, review):
     model_photos = m.get("model_photos", [])
     # Conservative skill policy: four distinct captures, including cover, from actual
     # release print.
@@ -323,6 +261,9 @@ def run(manifest):
         photos([m["app_cover"]], "app cover")
     elif not m.get("app_cover_not_provided_reason"):
         review.append("Optional app cover not prepared; explain or provide")
+
+
+def _check_profiles(m, resolve, photos, blockers, review, results):
     if not m.get("profiles"):
         blockers.append("no tested profile")
     for i, pf in enumerate(m.get("profiles", []), 1):
@@ -400,6 +341,81 @@ def run(manifest):
             )
         except Exception as e:
             blockers.append(label + ": " + str(e))
+
+
+def run(manifest):
+    m = json.loads(manifest.read_text())
+    root = manifest.resolve().parent
+    blockers = []
+    review = []
+    results = []
+
+    def resolve(f):
+        p = (root / f).resolve()
+        if not p.is_file():
+            raise ValueError("missing file: " + str(f))
+        return p
+
+    def photos(entries, kind):
+        if not entries:
+            blockers.append(kind + ": matching real print photo not supplied")
+        for entry in entries:
+            try:
+                p = resolve(entry["file"])
+                result = inspect_photo(p)
+                if entry.get("sha256") != sha(p):
+                    blockers.append(kind + ": photo hash missing/mismatched")
+                if entry.get("human_confirmed_real_matching_print") is not True:
+                    blockers.append(kind + ": real matching print not attested")
+                if entry.get("image_qa_reviewed") is not True:
+                    blockers.append(kind + ": image QA not reviewed")
+                if not entry.get("original_capture_id"):
+                    blockers.append(kind + ": original capture reference missing")
+                if result["gps_metadata_present"]:
+                    review.append(kind + ": image has GPS metadata")
+                ratio = entry.get("role")
+                w, h = result["size_px"]
+                if ratio == "cover" and w * 3 != h * 4:
+                    review.append(kind + ": web cover is not 4:3; verify current crop")
+                if ratio == "app_cover" and w * 4 != h * 3:
+                    review.append(kind + ": app cover is not 3:4; verify current crop")
+                results.append({"photo": p.name, **result})
+            except Exception as e:
+                blockers.append(kind + ": " + str(e))
+
+    if m.get("schema_version") != "0.3":
+        blockers.append(
+            "Use schema 0.3; migrate earlier manifest without inventing evidence"
+        )
+    if m.get("publication_decision") != "prepare_public":
+        blockers.append("Affirmative publication preparation decision missing")
+    if not m.get("platform_evidence_ref"):
+        blockers.append("Current platform rules/form evidence reference missing")
+    if m.get("attestations", {}).get("uploader_preview_reviewed") is not True:
+        review.append("Uploader/editor preview and paste spacing not reviewed")
+    _check_bom(m, blockers, review)
+    _check_exclusive(m, blockers)
+    for flag in REQUIRED:
+        if m.get("attestations", {}).get(flag) is not True:
+            blockers.append(flag)
+    if not m.get("revision"):
+        blockers.append("revision missing")
+    if not m.get("license"):
+        blockers.append("license missing")
+    if not m.get("upload_type"):
+        blockers.append("upload type missing")
+    if m.get("upload_type") not in ("original", "remix", "profile_only"):
+        blockers.append("upload type not recognized")
+    if m.get("upload_type") in ("remix", "profile_only") and not m.get("source_url"):
+        blockers.append("upstream source URL missing")
+    if not m.get("title"):
+        blockers.append("title missing")
+    elif len(m["title"]) > 50:
+        review.append(
+            "Title exceeds working 50-char target; live limit must be checked"
+        )
+    _check_model_photos(m, photos, blockers, review)
+    _check_profiles(m, resolve, photos, blockers, review, results)
     status = (
         "BLOCKED"
         if blockers

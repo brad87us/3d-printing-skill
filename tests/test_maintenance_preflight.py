@@ -197,6 +197,134 @@ class MaintenanceTests(unittest.TestCase):
         self.m["attestations"]["editor_preview_rendered_reviewed"] = False
         self.blocked("editor_preview_rendered_reviewed")
 
+    def test_multi_issue_order_and_invalid_scope(self):
+        self.m["schema_version"] = "old"
+        self.m["baseline_profile_ids"] = ["p1", "p1"]
+        self.m["changed_fields"] = None
+        self.m["production_archives"][0].update(
+            status="not_retrieved", limitation="synthetic absent"
+        )
+        self.m["gallery"]["qualifying_distinct_gallery_views"] = True
+        self.m["bom"].update(decision="changed", monetization_changed=True)
+        d = self.run_case()
+        self.assertEqual(d["status"], "BLOCKED")
+        self.assertEqual(
+            d["blockers"][:6],
+            [
+                "Use schema 0.4-maintenance; do not invent missing evidence",
+                "Baseline profile IDs must be nonempty, unique strings",
+                "Intended profile IDs differ from baseline",
+                "Changed and approved field lists required",
+                "Do not claim a retrieved hash/file for an unretrieved archive",
+                "Exactly one archive status record per baseline profile is required",
+            ],
+        )
+        self.assertEqual(
+            d["review"],
+            [
+                "Profile p1: production binary equality unverified; "
+                "preserve existing file/profile, no binary claim",
+                "Verify actual live BOM and creator-support status; payout not proved",
+            ],
+        )
+
+    def test_gallery_boundary_and_bad_types(self):
+        for count in (3, 4):
+            with self.subTest(count=count):
+                self.m["gallery"]["qualifying_distinct_gallery_views"] = count
+                self.assertEqual(
+                    self.run_case()["status"], "ATTESTATIONS_AND_TESTED_CHECKS_PRESENT"
+                )
+        for count in (True, -1, None, "3"):
+            with self.subTest(count=count):
+                self.m["gallery"]["qualifying_distinct_gallery_views"] = count
+                self.blocked("actual count must be recorded")
+
+    def test_duplicate_archive_and_missing_profile_id(self):
+        self.m["production_archives"].append(
+            copy.deepcopy(self.m["production_archives"][0])
+        )
+        self.blocked("one archive status record")
+        self.m["production_archives"][1]["profile_id"] = None
+        self.blocked("requires profile ID")
+
+    def test_photo_without_scope_hash_and_file_errors(self):
+        p = self.photo()
+        self.m["changed_fields"] = ["description"]
+        self.m["gallery"]["new_photos"] = [p]
+        self.blocked("without an approved media change")
+        self.m["changed_fields"].append("gallery")
+        p["sha256"] = "0" * 64
+        self.blocked("file hash mismatch")
+        p["file"] = "missing.png"
+        self.blocked("file cannot be verified")
+
+    def test_archive_provenance_and_missing_file(self):
+        a = self.m["production_archives"][0]
+        a["evidence_ref"] = None
+        a["file"] = "missing.bin"
+        d = self.run_case()
+        self.assertEqual(
+            d["blockers"],
+            [
+                "Retrieved production file requires provenance and SHA-256",
+                "Production archive unavailable for local check",
+            ],
+        )
+
+    def test_bom_modes_and_monetization_shape(self):
+        self.m["bom"].update(decision="not_applicable", monetization_changed=False)
+        self.assertEqual(
+            self.run_case()["status"], "ATTESTATIONS_AND_TESTED_CHECKS_PRESENT"
+        )
+        self.m["bom"]["monetization_changed"] = 1
+        self.blocked("Record whether monetization changes")
+        self.m["bom"].update(decision="preserved", monetization_changed=True)
+        self.blocked("Monetization change requires explicit BOM change scope")
+
+    def test_cli_pass_review_block_error(self):
+        import subprocess
+        import sys
+
+        for case, status, code in (
+            ("pass", "ATTESTATIONS_AND_TESTED_CHECKS_PRESENT", 0),
+            ("review", "REVIEW", 3),
+            ("block", "BLOCKED", 2),
+            ("error", "ERROR", 1),
+        ):
+            with self.subTest(case=case):
+                if case == "review":
+                    self.m["production_archives"][0].update(
+                        status="not_retrieved",
+                        sha256=None,
+                        file=None,
+                        limitation="synthetic",
+                    )
+                elif case == "block":
+                    self.m["changed_fields"] = None
+                elif case == "error":
+                    self.m["production_archives"] = ["malformed"]
+                self.path.write_text(json.dumps(self.m))
+                out = subprocess.run(
+                    [
+                        sys.executable,
+                        str(ROOT / "scripts/maintenance_preflight.py"),
+                        str(self.path),
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(out.returncode, code, out.stdout)
+                self.assertEqual(json.loads(out.stdout)["status"], status)
+                self.assertEqual(out.stderr, "")
+
+    def test_malformed_gallery_and_archive_direct_error(self):
+        self.m["gallery"]["new_photos"] = "invalid"
+        self.blocked("New photos must be a list")
+        self.m["production_archives"] = ["invalid"]
+        with self.assertRaises(AttributeError):
+            self.run_case()
+
 
 if __name__ == "__main__":
     unittest.main()

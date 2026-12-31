@@ -152,7 +152,7 @@ def num(x, label):
     return x
 
 
-def main():
+def _parse_args():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("input", type=Path)
     p.add_argument("sliced", type=Path)
@@ -188,207 +188,230 @@ def main():
             "interpreted as plate warnings"
         ),
     )
-    a = p.parse_args()
-    try:
-        original_hash = sha(a.input)
-        sliced_hash = sha(a.sliced)
-        if a.input.resolve() == a.sliced.resolve() or original_hash == sliced_hash:
-            raise ValueError(
-                "Need distinct independently sliced QA output, not the deliverable"
+    return p.parse_args()
+
+
+def _check_instance_scope(
+    expected_instance_settings, inst_before, inst_after, fail, review
+):
+    if inst_before != inst_after:
+        review.append(
+            (
+                "Serialized per-instance support or bed scope changed; "
+                "inspect effective behavior"
             )
-        before, ob, pb = read_native(a.input)
-        after, oa, pa = read_native(a.sliced)
-        inst_before = instance_settings(before, ob, pb)
-        inst_after = instance_settings(after, oa, pa)
-        r = json.loads(a.result.read_text())
-        fail = []
-        review = []
-        plates = []
-        ids = []
-        total_g = 0
-        total_sec = 0
-        if inst_before != inst_after:
+        )
+    if expected_instance_settings:
+        intended = json.loads(expected_instance_settings.read_text())
+        if (
+            not isinstance(intended, list)
+            or not intended
+            or intended != inst_before
+            or intended != inst_after
+        ):
+            fail.append("Expected per-instance scope observations mismatch")
+    if any(not x["global_serialized"] for x in inst_before):
+        review.append("Missing serialized global support/bed observations")
+    if not inst_before:
+        review.append("No mapped instances for support/bed scope review")
+    for row in inst_before:
+        beds = [
+            v
+            for scope in (
+                "global_serialized",
+                "plate_serialized",
+                "object_serialized",
+            )
+            for k, v in row[scope].items()
+            if k in ("curr_bed_type", "bed_type", "plate_type") and v not in (None, "")
+        ]
+        if len({json.dumps(v, sort_keys=True) for v in beds}) > 1:
             review.append(
                 (
-                    "Serialized per-instance support or bed scope changed; "
-                    "inspect effective behavior"
+                    f"Plate {row['plate_id']} / object "
+                    f"{row['object_id']} / instance {row['instance_id']}:"
+                    " conflicting serialized bed fields; verify native "
+                    "effective bed"
                 )
             )
-        if a.expected_instance_settings:
-            intended = json.loads(a.expected_instance_settings.read_text())
-            if (
-                not isinstance(intended, list)
-                or not intended
-                or intended != inst_before
-                or intended != inst_after
-            ):
-                fail.append("Expected per-instance scope observations mismatch")
-        if any(not x["global_serialized"] for x in inst_before):
-            review.append("Missing serialized global support/bed observations")
-        if not inst_before:
-            review.append("No mapped instances for support/bed scope review")
-        for row in inst_before:
-            beds = [
-                v
-                for scope in (
-                    "global_serialized",
-                    "plate_serialized",
-                    "object_serialized",
-                )
-                for k, v in row[scope].items()
-                if k in ("curr_bed_type", "bed_type", "plate_type")
-                and v not in (None, "")
-            ]
-            if len({json.dumps(v, sort_keys=True) for v in beds}) > 1:
-                review.append(
-                    (
-                        f"Plate {row['plate_id']} / object "
-                        f"{row['object_id']} / instance {row['instance_id']}:"
-                        " conflicting serialized bed fields; verify native "
-                        "effective bed"
-                    )
-                )
-        if original_hash != a.input_sha256.lower():
-            fail.append("Input hash mismatch")
-        if (
-            a.cli_exit_code != 0
-            or type(r.get("return_code")) is not int
-            or r["return_code"] != 0
-        ):
-            fail.append("CLI or result return code not success")
-        if len(a.expected_plates) != len(set(a.expected_plates)) or any(
-            i < 1 for i in a.expected_plates
-        ):
-            raise ValueError("Expected plate IDs must be distinct positive integers")
-        for s in r.get("sliced_plates", []):
-            pid = s.get("id")
-            if type(pid) is not int or pid in ids:
-                raise ValueError("Invalid/duplicate sliced plate ID")
-            ids.append(pid)
-            warning = s.get("warning_message")
-            if not isinstance(warning, str) or warning.strip():
-                review.append(f"Plate {pid}: warning or warning field unknown")
-            t = num(s.get("total_predication"), "total_predication")
-            total_sec += t
-            fil = []
-            fids = set()
-            for f in s.get("filaments", []):
-                fid = f.get("id")
-                if type(fid) is not int or fid < 1 or fid in fids:
-                    raise ValueError("Invalid/duplicate filament ID")
-                fids.add(fid)
-                g = num(f.get("total_used_g"), "total_used_g")
-                total_g += g
-                fil.append(
-                    {
-                        "id": fid,
-                        "filament_id": f.get("filament_id"),
-                        "total_used_g": g,
-                        "main_used_g": f.get("main_used_g"),
-                    }
-                )
-            if not fil:
-                review.append(f"Plate {pid}: filament totals missing")
-            plates.append(
+
+
+def _check_plates(r, expected_plates, pb, fail, review):
+    plates = []
+    ids = []
+    total_g = 0
+    total_sec = 0
+    if len(expected_plates) != len(set(expected_plates)) or any(
+        i < 1 for i in expected_plates
+    ):
+        raise ValueError("Expected plate IDs must be distinct positive integers")
+    for s in r.get("sliced_plates", []):
+        pid = s.get("id")
+        if type(pid) is not int or pid in ids:
+            raise ValueError("Invalid/duplicate sliced plate ID")
+        ids.append(pid)
+        warning = s.get("warning_message")
+        if not isinstance(warning, str) or warning.strip():
+            review.append(f"Plate {pid}: warning or warning field unknown")
+        t = num(s.get("total_predication"), "total_predication")
+        total_sec += t
+        fil = []
+        fids = set()
+        for f in s.get("filaments", []):
+            fid = f.get("id")
+            if type(fid) is not int or fid < 1 or fid in fids:
+                raise ValueError("Invalid/duplicate filament ID")
+            fids.add(fid)
+            g = num(f.get("total_used_g"), "total_used_g")
+            total_g += g
+            fil.append(
                 {
-                    "id": pid,
-                    "duration_seconds": t,
-                    "filaments": fil,
-                    "warning_message": warning,
-                    "feature_type_times": s.get("feature_type_times"),
-                    "objects": s.get("objects"),
+                    "id": fid,
+                    "filament_id": f.get("filament_id"),
+                    "total_used_g": g,
+                    "main_used_g": f.get("main_used_g"),
                 }
             )
-        if set(ids) != set(a.expected_plates) or not set(map(str, ids)).issubset(pb):
-            fail.append("Expected/input/sliced result plate IDs disagree")
-        if pb != pa:
-            review.append(
-                (
-                    "Plate instance, filament-map-mode or selected "
-                    "serialized plate configuration metadata changed"
-                )
-            )
-        od = diff(ob, oa)
-        if od:
-            review.append(
-                (
-                    "Object/part metadata changed; inspect IDs, overrides, "
-                    "transforms and filament assignment"
-                )
-            )
-        changed = diff(before, after)
-        critical = [k for k in changed if k in KEYS]
-        absent = [k for k in KEYS if k not in before or k not in after]
-        if critical:
-            fail.append("Core serialized settings changed")
-        if absent:
-            review.append("Some core serialized settings missing")
-        if set(changed) - set(critical):
-            review.append("Other serialized settings changed; inspect significance")
-        expected = (
-            json.loads(a.expected_settings.read_text()) if a.expected_settings else {}
+        if not fil:
+            review.append(f"Plate {pid}: filament totals missing")
+        plates.append(
+            {
+                "id": pid,
+                "duration_seconds": t,
+                "filaments": fil,
+                "warning_message": warning,
+                "feature_type_times": s.get("feature_type_times"),
+                "objects": s.get("objects"),
+            }
         )
-        if not isinstance(expected, dict):
-            raise ValueError("Expected settings must be JSON object")
-        mismatch = [
-            k
-            for k, v in expected.items()
-            if k not in before or k not in after or before[k] != v or after[k] != v
-        ]
-        if mismatch:
-            fail.append("Independently specified expected settings mismatch")
-        if not expected:
-            review.append("No independent intended-settings mapping supplied")
-        # Explicitly describe association rather than implying result.json proves which
-        # file was sliced.
-        summary = {
-            "status": "FAIL"
-            if fail
-            else "REVIEW"
-            if review
-            else "PASS_TESTED_CHECKS_ONLY",
-            "input_sha256": original_hash,
-            "qa_output_sha256": sliced_hash,
-            "result_sha256": sha(a.result),
-            "operational_log": {"filename": a.log.name, "sha256": sha(a.log)}
-            if a.log
-            else None,
-            "cli_exit_code": a.cli_exit_code,
-            "result_return_code": r.get("return_code"),
-            "result_error_string": r.get("error_string"),
-            "expected_plate_ids": a.expected_plates,
-            "plates": plates,
-            "total_print_seconds_sum": total_sec,
-            "total_filament_g_sum": total_g,
-            "core_serialized_settings": {k: before[k] for k in KEYS if k in before},
-            "core_changed_keys": critical,
-            "all_changed_setting_keys": changed,
-            "missing_core_keys": absent,
-            "expected_setting_mismatches": mismatch,
-            "changed_object_ids": od,
-            "plate_metadata_equal": pb == pa,
-            "instance_scope_observations_before": inst_before,
-            "instance_scope_observations_after": inst_after,
-            "failures": fail,
-            "review_items": review,
-            "not_checked": [
-                (
-                    "result provenance depends on caller recording fresh "
-                    "isolated invocation; hashes alone do not bind result "
-                    "to source"
-                ),
-                "effective toolpaths or inherited/per-object behavior",
-                "geometry or placement beyond listed metadata",
-                (
-                    "plate reserved zones, collisions, support removal, AMS "
-                    "mapping or thumbnail acceptance"
-                ),
-                "operational log content must be inspected independently",
-                "physical validation",
-            ],
-        }
-        print(json.dumps(summary, indent=2, allow_nan=False))
-        return 2 if fail else 3 if review else 0
+    if set(ids) != set(expected_plates) or not set(map(str, ids)).issubset(pb):
+        fail.append("Expected/input/sliced result plate IDs disagree")
+    return plates, total_g, total_sec
+
+
+def _check_serialized_settings(
+    before, after, ob, oa, pb, pa, expected_settings, fail, review
+):
+    if pb != pa:
+        review.append(
+            (
+                "Plate instance, filament-map-mode or selected "
+                "serialized plate configuration metadata changed"
+            )
+        )
+    od = diff(ob, oa)
+    if od:
+        review.append(
+            (
+                "Object/part metadata changed; inspect IDs, overrides, "
+                "transforms and filament assignment"
+            )
+        )
+    changed = diff(before, after)
+    critical = [k for k in changed if k in KEYS]
+    absent = [k for k in KEYS if k not in before or k not in after]
+    if critical:
+        fail.append("Core serialized settings changed")
+    if absent:
+        review.append("Some core serialized settings missing")
+    if set(changed) - set(critical):
+        review.append("Other serialized settings changed; inspect significance")
+    expected = json.loads(expected_settings.read_text()) if expected_settings else {}
+    if not isinstance(expected, dict):
+        raise ValueError("Expected settings must be JSON object")
+    mismatch = [
+        k
+        for k, v in expected.items()
+        if k not in before or k not in after or before[k] != v or after[k] != v
+    ]
+    if mismatch:
+        fail.append("Independently specified expected settings mismatch")
+    if not expected:
+        review.append("No independent intended-settings mapping supplied")
+    return od, changed, critical, absent, mismatch
+
+
+def _run_qa(a):
+    original_hash = sha(a.input)
+    sliced_hash = sha(a.sliced)
+    if a.input.resolve() == a.sliced.resolve() or original_hash == sliced_hash:
+        raise ValueError(
+            "Need distinct independently sliced QA output, not the deliverable"
+        )
+    before, ob, pb = read_native(a.input)
+    after, oa, pa = read_native(a.sliced)
+    inst_before = instance_settings(before, ob, pb)
+    inst_after = instance_settings(after, oa, pa)
+    r = json.loads(a.result.read_text())
+    fail = []
+    review = []
+    _check_instance_scope(
+        a.expected_instance_settings, inst_before, inst_after, fail, review
+    )
+    if original_hash != a.input_sha256.lower():
+        fail.append("Input hash mismatch")
+    if (
+        a.cli_exit_code != 0
+        or type(r.get("return_code")) is not int
+        or r["return_code"] != 0
+    ):
+        fail.append("CLI or result return code not success")
+    plates, total_g, total_sec = _check_plates(r, a.expected_plates, pb, fail, review)
+    od, changed, critical, absent, mismatch = _check_serialized_settings(
+        before, after, ob, oa, pb, pa, a.expected_settings, fail, review
+    )
+    # Explicitly describe association rather than implying result.json proves which
+    # file was sliced.
+    summary = {
+        "status": "FAIL" if fail else "REVIEW" if review else "PASS_TESTED_CHECKS_ONLY",
+        "input_sha256": original_hash,
+        "qa_output_sha256": sliced_hash,
+        "result_sha256": sha(a.result),
+        "operational_log": {"filename": a.log.name, "sha256": sha(a.log)}
+        if a.log
+        else None,
+        "cli_exit_code": a.cli_exit_code,
+        "result_return_code": r.get("return_code"),
+        "result_error_string": r.get("error_string"),
+        "expected_plate_ids": a.expected_plates,
+        "plates": plates,
+        "total_print_seconds_sum": total_sec,
+        "total_filament_g_sum": total_g,
+        "core_serialized_settings": {k: before[k] for k in KEYS if k in before},
+        "core_changed_keys": critical,
+        "all_changed_setting_keys": changed,
+        "missing_core_keys": absent,
+        "expected_setting_mismatches": mismatch,
+        "changed_object_ids": od,
+        "plate_metadata_equal": pb == pa,
+        "instance_scope_observations_before": inst_before,
+        "instance_scope_observations_after": inst_after,
+        "failures": fail,
+        "review_items": review,
+        "not_checked": [
+            (
+                "result provenance depends on caller recording fresh "
+                "isolated invocation; hashes alone do not bind result "
+                "to source"
+            ),
+            "effective toolpaths or inherited/per-object behavior",
+            "geometry or placement beyond listed metadata",
+            (
+                "plate reserved zones, collisions, support removal, AMS "
+                "mapping or thumbnail acceptance"
+            ),
+            "operational log content must be inspected independently",
+            "physical validation",
+        ],
+    }
+    print(json.dumps(summary, indent=2, allow_nan=False))
+    return 2 if fail else 3 if review else 0
+
+
+def main():
+    a = _parse_args()
+    try:
+        return _run_qa(a)
     except Exception as e:
         print(json.dumps({"status": "ERROR", "error": str(e)}))
         return 1
