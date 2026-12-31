@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.4.0-beta.5 — release candidate (2026-12-31)
+
+- Improve readability and maintainability of Python helpers, with scoped lint
+  exceptions and named internal steps. Preserve existing workflows and CLI
+  contracts; no new user-facing features or runtime dependencies.
+- Bound and batch mesh-regression distance evaluation, retaining double
+  precision and the scalar fallback. Synthetic comparisons preserved observed
+  outputs; performance improvements are workload-specific.
+- Expand the automated regression suite from 98 to 132 tests. Enforce
+  repository lint and formatting alongside regression checks and coverage
+  reporting; retain CodeQL analysis.
+- Add documented real-world case studies to the repository, separate from the
+  installable skill package. See [examples](docs/examples/README.md).
+- See [validation](docs/VALIDATION.md) for tested scope and limitations.
+  This candidate is not evidence of a published release, new native slicer
+  validation or new physical printing tests.
+
 ## v0.4.0-beta.4 — public prerelease (2026-12-30)
 
 - Improve public source attribution and inspection guidance; document AI-assisted development, data boundaries, optional dependencies and responsible reporting.

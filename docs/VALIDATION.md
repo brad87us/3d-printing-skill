@@ -78,3 +78,36 @@ Clean isolated dependency installation and CI were not run. No native slicing,
 physical test or external installation performed. Public case study drafts
 are held privately pending listing/photo review. Source links were checked
 for retrieval with limitations recorded, not every claim or copyright cleared.
+
+## beta.5 quality and performance development — 2026-12-31
+
+The quality initiative was split into independently reviewed phases:
+formatting (PR #9), maintainability (PR #10), bounded performance (PR #11)
+and quality-gate enforcement (PR #12). The final development baseline at
+`e2beff81136a3393d662e613b8a964272040a4e5` passed all four hosted checks:
+Python lint, regression tests and coverage, and both CodeQL analyses.
+The hosted regression suite passed 132 tests; measured in-process line
+coverage was 62%. Coverage does not include execution in child processes.
+CodeQL checks passed; this is not a comprehensive security audit or
+evidence that no existing alerts remain.
+
+- Formatting: 331 initial diagnostics cleared; 21 Python files formatted.
+  Normalized AST comparison and representative CLI outputs were preserved.
+- Maintainability: 105 paired regression cases and eight CLI checks matched
+  observed baseline outputs; 25 new tests expanded the suite to 123.
+- Performance: bounded batches of at most 4,096 segment pairs, using float64
+  and a scalar fallback. Across 121 paired cases, 11,520 scalar distances
+  and 13 CLI help checks, observed outputs matched. Across 16 synthetic
+  workloads, measured direct-kernel median speedups ranged from 6.17x to
+  10.45x on the selected nontrivial workloads; selected synthetic CLI
+  median times were 21–35% lower. Peak RSS in the measured workload was
+  131.8 MiB before and 131.9 MiB after. These are local synthetic results,
+  not guarantees for other geometry, hardware or slicer workloads.
+- Enforcement: pinned Ruff lint and format checks are blocking. Local
+  negative fixtures demonstrated that unused imports and formatting-only
+  violations now fail; no intentionally failing hosted PR was run.
+
+No new native Bambu Studio slicing, physical fit, printer tests,
+cross-printer validation or independent security review were performed
+for these phases. No new runtime dependency was introduced. Historical
+physical case studies are distinct from this software regression evidence.
