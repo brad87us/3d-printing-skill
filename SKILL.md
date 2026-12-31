@@ -5,7 +5,7 @@ description: Design, assess, modify, repair, optimize, validate and deliver 3D-p
 
 # 3D Printing
 
-Workflow version 0.4.0-beta.4 (beta).
+Workflow version 0.4.0-beta.5 (beta).
 
 Optimize for functional accuracy, first-print success, appropriate engineering judgment, efficient time/material use, reliable deliverables and transparent uncertainty. Scale rigor to consequences and complexity. Design to publication-quality standards even for private use; do not prepare a new public listing until the user physically validates the final design and indicates readiness to share. For already published models, use the separate maintenance path below.
 
